@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>notsick.</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#110C1B">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="notsick.">
+<!-- Firebase-backed window.storage polyfill (only needed outside the Claude artifact preview) -->
+<script src="storage-firebase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#110C1B;
+    --bg-soft:#180F26;
+    --surface:#1D1530;
+    --surface-2:#271B3D;
+    --stroke:#3A2C55;
+    --violet:#9B6BFF;
+    --violet-deep:#7C4DFF;
+    --lime:#D6FF4A;
+    --coral:#FF6E9E;
+    --yellow:#FFCE45;
+    --cream:#F4EEFF;
+    --muted:#A79AC6;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Space Grotesk', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(155,107,255,0.16), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(255,110,158,0.12), transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size:100% 100%, 100% 100%, 3px 3px;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.display{font-family:'Unbounded', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  .mono{font-family:'Space Mono', monospace; letter-spacing:0.02em;}
+  #app{
+    position:relative; z-index:1;
+    max-width:460px; margin:0 auto;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+  }
+  .screen{display:none; flex:1; flex-direction:column; padding:20px 20px 100px;}
+  .screen.active{display:flex; animation:fadeSlide .35s ease;}
+  @keyframes fadeSlide{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){.screen.active{animation:none;}}
+
+  .streak-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    background:linear-gradient(135deg, rgba(255,206,69,.18), rgba(255,110,158,.14));
+    border:1px solid var(--stroke); padding:6px 12px; border-radius:999px;
+    font-size:12px; color:var(--yellow); margin-left:8px;
+  }
+  .points-pop{
+    position:absolute; font-family:'Unbounded'; font-weight:600; color:var(--lime);
+    font-size:14px; pointer-events:none; animation:popUp .9s ease forwards;
+  }
+  @keyframes popUp{0%{opacity:0; transform:translateY(0) scale(.8);} 15%{opacity:1; transform:translateY(-6px) scale(1);} 100%{opacity:0; transform:translateY(-32px) scale(1);}}
+  .points-pill{position:relative;}
+
+  .search-row{position:relative; margin-bottom:14px;}
+  .search-row input{padding-left:38px;}
+  .search-row .si{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:15px;}
+
+  .calm-card{
+    background:linear-gradient(135deg, rgba(155,107,255,.16), rgba(255,206,69,.10));
+    border:2px solid var(--stroke); border-radius:20px; padding:16px; margin-bottom:14px; cursor:pointer;
+    display:flex; align-items:center; gap:12px;
+  }
+  .calm-card .ce{font-size:28px;}
+  .breath-circle{
+    width:160px; height:160px; border-radius:50%; margin:30px auto;
+    background:radial-gradient(circle, rgba(155,107,255,.5), rgba(155,107,255,.15));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Unbounded'; font-weight:600; font-size:16px; color:var(--cream);
+    transition:transform 4s ease-in-out;
+  }
+  .breath-circle.in{transform:scale(1.35);}
+  .breath-circle.out{transform:scale(0.85);}
+  .brand{
+    display:flex; align-items:baseline; gap:2px; font-size:28px; margin:0;
+  }
+  .brand .dot{color:var(--lime);}
+  .squiggle{
+    width:46px; height:10px; margin-top:-2px;
+  }
+
+  /* ---------- Blob mascot ---------- */
+  .blob-wrap{display:flex; justify-content:center; margin:18px 0 8px;}
+  .blob{width:150px; height:150px;}
+  .blob .face{transform-origin:center;}
+  @keyframes wiggle{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+  .blob-wrap:hover .blob{animation:wiggle 1.4s ease-in-out infinite;}
+  @media (prefers-reduced-motion:reduce){.blob-wrap:hover .blob{animation:none;}}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:14px;
+    text-transform:uppercase; letter-spacing:.05em;
+    border:none; border-radius:14px; padding:15px 22px;
+    cursor:pointer; width:100%;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(0.97); filter:brightness(0.94);}
+  .btn-primary{background:var(--violet); color:#160C29;}
+  .btn-accent{background:var(--yellow); color:#160C29;}
+  .btn-lime{background:var(--lime); color:#160C29;}
+  .btn-ghost{background:transparent; color:var(--muted); border:1.5px solid var(--stroke);}
+  .btn-sm{padding:10px 16px; font-size:12px; width:auto;}
+
+  input, textarea, select{
+    font-family:'Space Grotesk', sans-serif;
+    background:var(--surface-2); color:var(--cream);
+    border:1.5px solid var(--stroke); border-radius:14px;
+    padding:14px 16px; font-size:15px; width:100%; outline:none;
+  }
+  input:focus, textarea:focus, select:focus{border-color:var(--violet);}
+  textarea{resize:vertical; min-height:80px;}
+
+  /* ---------- Login ---------- */
+  #screen-login{justify-content:center; text-align:center;}
+  .tagline{font-size:22px; margin:4px 0 6px; line-height:1.25;}
+  .tagline .hi{color:var(--lime);}
+  .sub{color:var(--muted); font-size:14px; margin-bottom:26px;}
+  .login-card{background:var(--surface); border:1.5px solid var(--stroke); border-radius:var(--radius); padding:22px; text-align:left; margin-top:6px;}
+  .login-card label{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; font-family:'Space Mono';}
+  .login-card input{margin:8px 0 16px;}
+
+  /* ---------- back nav ---------- */
+  .back-btn{background:var(--surface-2); border:1.5px solid var(--stroke); border-radius:12px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; color:var(--cream); transition:transform .12s ease, background .12s ease;}
+  .back-btn:active{transform:scale(0.92);}
+  .back-btn:hover{background:var(--surface);}
+  .top-back-row{display:flex; justify-content:flex-start; margin-bottom:14px;}
+
+  /* ---------- Onboarding ---------- */
+  .step-dots{display:flex; gap:6px; margin-bottom:18px;}
+  .step-dots span{height:3px; flex:1; border-radius:4px; background:var(--stroke);}
+  .step-dots span.on{background:var(--violet);}
+  .chip-grid{display:flex; flex-wrap:wrap; gap:9px; margin:16px 0 24px;}
+  .chip{
+    padding:9px 15px; border-radius:11px; border:1.5px solid var(--stroke);
+    background:var(--surface); color:var(--cream); font-size:13px; cursor:pointer;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .chip.on{background:var(--surface-2); border-color:var(--lime); color:var(--lime); font-weight:600;}
+  .vibe-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0 26px;}
+  .vibe-card{
+    background:var(--surface); border:1.5px solid var(--stroke); border-top:3px solid var(--mc, var(--violet));
+    border-radius:16px; padding:16px 4px; text-align:center; cursor:pointer; font-size:12px; color:var(--cream);
+    font-family:'Space Grotesk'; font-weight:600;
+    transition:transform .12s ease, border-color .12s ease, box-shadow .15s ease;
+  }
+  .vibe-card:active{transform:scale(0.97);}
+  .vibe-card .e{font-size:26px; display:block; margin-bottom:6px;}
+  .vibe-card.on{border-color:var(--mc, var(--lime)); box-shadow:0 0 0 1px var(--mc, var(--lime)); background:var(--surface-2);}
+
+  /* ---------- App shell ---------- */
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .topbar .greet{font-size:20px;}
+  .avatar{
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-weight:700; font-size:14px; color:#160C29;
+    border:1.5px solid var(--stroke); cursor:pointer;
+  }
+  .points-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--surface-2); border:1px solid var(--stroke);
+    padding:6px 12px; border-radius:999px; font-size:12px; color:var(--lime); margin-bottom:14px;
+    font-family:'Space Mono';
+  }
+  .card{
+    background:var(--surface); border:1.5px solid var(--stroke);
+    border-radius:18px; padding:16px; margin-bottom:14px;
+  }
+  .card h3{margin:0 0 4px; font-size:15px; font-family:'Space Grotesk'; font-weight:700;}
+  .card p{margin:0; color:var(--muted); font-size:13px;}
+
+  .mood-row{display:flex; justify-content:space-between; gap:8px; margin-top:12px;}
+  .mood-btn{
+    flex:1; background:var(--surface-2); border:1.5px solid var(--stroke); border-bottom:3px solid var(--mc, var(--violet));
+    border-radius:14px; padding:12px 4px; text-align:center; cursor:pointer; font-size:22px;
+    transition:transform .12s ease, box-shadow .15s ease;
+  }
+  .mood-btn:active{transform:scale(0.95);}
+  .mood-btn span{display:block; font-size:9.5px; color:var(--muted); margin-top:4px; font-family:'Space Mono'; text-transform:uppercase; letter-spacing:.04em;}
+  .mood-btn.picked{border-color:var(--mc, var(--lime)); box-shadow:0 0 0 1px var(--mc, var(--lime)); transform:scale(1.02);}
+
+  .quick-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px;}
+  .quick-card{
+    border-radius:18px; padding:16px; cursor:pointer; min-height:88px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    border:1px solid rgba(0,0,0,.12); box-shadow:0 8px 24px rgba(10,6,20,.28);
+    transition:transform .12s ease, box-shadow .15s ease; position:relative; overflow:hidden;
+  }
+  .quick-card:active{transform:scale(0.97);}
+  .quick-card .qe{font-size:24px;}
+  .quick-card .qt{font-family:'Space Grotesk'; font-weight:700; font-size:13px; color:#160C29; text-transform:uppercase; letter-spacing:.03em;}
+  .qc-1{background:var(--coral);}
+  .qc-2{background:#3FE0FF;}
+  .qc-3{background:var(--lime);}
+  .qc-4{background:var(--violet);}
+
+  .rant-box textarea{margin-bottom:10px;}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex; gap:8px; margin-bottom:14px;}
+  .tab{flex:1; text-align:center; padding:10px; border-radius:12px; border:1.5px solid var(--stroke); cursor:pointer; font-family:'Space Grotesk'; font-weight:600; font-size:13px; color:var(--muted);}
+  .tab.on{background:var(--violet); color:#160C29; border-color:var(--violet);}
+
+  .room-card{
+    display:flex; align-items:center; gap:12px;
+    background:var(--surface); border:1.5px solid var(--stroke); border-radius:16px;
+    padding:14px; margin-bottom:10px; cursor:pointer;
+    box-shadow:0 6px 18px rgba(10,6,20,.18);
+    transition:transform .12s ease, box-shadow .15s ease;
+  }
+  .room-card:active{transform:scale(0.98);}
+  .room-emoji{font-size:24px; width:42px; height:42px; border-radius:12px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .room-name{font-family:'Space Grotesk'; font-weight:700; font-size:14.5px; margin:0 0 2px;}
+  .room-desc{font-size:12px; color:var(--muted); margin:0;}
+  .room-count{font-size:11px; color:var(--lime); margin-top:4px; font-family:'Space Mono';}
+
+  /* ---------- Chat ---------- */
+  .chat-header{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .chat-scroll{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin-bottom:12px; max-height:52vh;}
+  .msg{max-width:78%; padding:10px 14px; border-radius:16px; font-size:14px; line-height:1.4;}
+  .msg .who{font-size:10px; color:var(--muted); margin-bottom:3px; font-family:'Space Mono';}
+  .msg.mine{align-self:flex-end; background:var(--violet); color:#160C29; border-bottom-right-radius:4px;}
+  .msg.mine .who{color:#2c1b52;}
+  .msg.other{align-self:flex-start; background:var(--surface-2); border:1px solid var(--stroke); border-bottom-left-radius:4px;}
+  .chat-input-row{display:flex; gap:8px;}
+  .chat-input-row input{flex:1;}
+  .send-btn{background:var(--lime); border:none; border-radius:14px; width:48px; font-size:18px; cursor:pointer; color:#160C29;}
+  .empty-note{color:var(--muted); font-size:13px; text-align:center; margin-top:30px;}
+
+  /* ---------- Journal ---------- */
+  .journal-entry{background:var(--surface); border:2px solid var(--stroke); border-radius:18px; padding:14px; margin-bottom:10px;}
+  .journal-entry h4{margin:0 0 4px; font-size:15px; font-family:'Unbounded';}
+  .journal-entry .jdate{font-size:11px; color:var(--muted); font-family:'Space Mono'; margin-bottom:6px;}
+  .journal-entry p{margin:0; font-size:13px; color:var(--cream); opacity:.9;}
+
+  /* ---------- Profile ---------- */
+  .profile-head{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
+  .profile-avatar{width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Unbounded'; font-weight:600; font-size:22px; color:#160C29; border:3px solid var(--stroke);}
+  .badge-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px;}
+  .badge{background:var(--surface-2); border:2px solid var(--stroke); border-radius:16px; padding:12px 4px; text-align:center; font-size:11px; color:var(--muted);}
+  .badge .be{font-size:22px; display:block; margin-bottom:4px;}
+
+  /* ---------- Bottom nav ---------- */
+  .navbar{
+    position:fixed; bottom:0; left:0; right:0;
+    max-width:460px; margin:0 auto;
+    background:var(--bg-soft); border-top:2px solid var(--stroke);
+    display:flex; justify-content:space-around; padding:10px 8px 16px;
+    z-index:5;
+  }
+  .navbtn{background:none; border:none; color:var(--muted); font-size:11px; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; font-family:'Space Grotesk';}
+  .navbtn .ne{font-size:20px;}
+  .navbtn.on{color:var(--lime);}
+
+  /* ---------- Toast ---------- */
+  #toast{
+    position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--lime); color:#160C29; padding:10px 18px; border-radius:999px;
+    font-family:'Unbounded'; font-weight:600; font-size:13px;
+    opacity:0; transition:all .25s ease; z-index:50; pointer-events:none;
+    max-width:80%; text-align:center;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-thumb{background:var(--stroke); border-radius:4px;}
+
+  /* =========================================================
+     ROOM THEMES — every mood gets its own interface personality
+     ========================================================= */
+  .screen{background:var(--bg); transition:background .45s ease, color .45s ease;}
+  #screen-roomhub, #screen-chat{ }
+
+  .t-bakchodi{
+    --bg:#1A0B2E; --bg-soft:#210F3A; --surface:#2B1250; --surface-2:#37166A;
+    --stroke:#5B23A8; --violet:#FF3EA5; --violet-deep:#D6009B; --lime:#F9FF3D;
+    --coral:#FF7A1A; --yellow:#FFD400; --cream:#FFF6FB; --muted:#C79BE8;
+  }
+  .t-rose{
+    --bg:#FBEEF3; --bg-soft:#F7E3EC; --surface:#FFFFFF; --surface-2:#FDF1F6;
+    --stroke:#F0C7D8; --violet:#D6668B; --violet-deep:#C24C74; --lime:#F2A6C0;
+    --coral:#E88BA5; --yellow:#F4C77A; --cream:#3E2430; --muted:#9C6E80;
+  }
+  .t-steel{
+    --bg:#EDF1F1; --bg-soft:#E3E9E9; --surface:#FFFFFF; --surface-2:#EEF3F2;
+    --stroke:#C7D3D2; --violet:#4E6664; --violet-deep:#374F4D; --lime:#E4572E;
+    --coral:#E4572E; --yellow:#D9A441; --cream:#22302E; --muted:#6E827F;
+  }
+  .t-sunset{
+    --bg:#FDF1E7; --bg-soft:#FBE6D3; --surface:#FFFFFF; --surface-2:#FDF0E2;
+    --stroke:#F0D3B0; --violet:#D97B4A; --violet-deep:#C0602F; --lime:#F2B84B;
+    --coral:#E88B5A; --yellow:#F2B84B; --cream:#3B2A20; --muted:#9A7D65;
+  }
+  .t-sage{
+    --bg:#EFF3EE; --bg-soft:#E5EBE3; --surface:#FFFFFF; --surface-2:#F0F4EE;
+    --stroke:#D2DECB; --violet:#7C9A78; --violet-deep:#5F7D5C; --lime:#C9C08A;
+    --coral:#B7C99B; --yellow:#D9C9A6; --cream:#2A3327; --muted:#7C8B75;
+  }
+  .t-midnight{
+    --bg:#10142A; --bg-soft:#161B34; --surface:#1B2140; --surface-2:#232B52;
+    --stroke:#333E6E; --violet:#7C93F2; --violet-deep:#5C7AEA; --lime:#C9CBA3;
+    --coral:#8C93B8; --yellow:#E7E9F5; --cream:#E7E9F5; --muted:#8C93B8;
+  }
+  .t-violetsoft{
+    --bg:#F3EFFB; --bg-soft:#EAE2F7; --surface:#FFFFFF; --surface-2:#F5EFFC;
+    --stroke:#DCCCF2; --violet:#9B7BD9; --violet-deep:#7E5AC2; --lime:#C9A8E8;
+    --coral:#B79AE0; --yellow:#E4C6F2; --cream:#2E2440; --muted:#8672A6;
+  }
+  .t-blush{
+    --bg:#FDECEC; --bg-soft:#FBDFDF; --surface:#FFFFFF; --surface-2:#FDF0EF;
+    --stroke:#F4CBCB; --violet:#E0707A; --violet-deep:#C6535E; --lime:#F0A6A0;
+    --coral:#E0707A; --yellow:#E8A05B; --cream:#3B2222; --muted:#A17272;
+  }
+  .t-candy{
+    --bg:#FFF3EC; --bg-soft:#FFE8DA; --surface:#FFFFFF; --surface-2:#FFF0E6;
+    --stroke:#FFD3B8; --violet:#FF8A5B; --violet-deep:#F26A38; --lime:#5BC9C0;
+    --coral:#FF6E9E; --yellow:#FFCE45; --cream:#3B2A20; --muted:#B08066;
+  }
+
+  /* room-card gets a tinted left edge matching its theme, right in the list */
+  .room-card{border-left:5px solid var(--stroke); position:relative; overflow:hidden;}
+  .room-card::after{content:"";position:absolute; inset:0; background:var(--stroke); opacity:.06; pointer-events:none;}
+
+  /* =========================================================
+     ROOM ENTRY TRANSITION (full-screen mood splash)
+     ========================================================= */
+  #room-enter{
+    position:fixed; inset:0; z-index:80; display:none;
+    align-items:center; justify-content:center; flex-direction:column;
+    background:var(--bg); color:var(--cream);
+  }
+  #room-enter.show{display:flex; animation:splashIn .55s ease;}
+  #room-enter .re-emoji{font-size:64px; animation:splashPop .6s ease;}
+  #room-enter .re-text{font-family:'Unbounded'; font-weight:600; font-size:18px; margin-top:14px; opacity:0; animation:splashText .5s ease .15s forwards;}
+  #room-enter .re-sub{font-size:13px; color:var(--muted); margin-top:6px; opacity:0; animation:splashText .5s ease .3s forwards;}
+  @keyframes splashIn{from{opacity:0;} to{opacity:1;}}
+  @keyframes splashPop{0%{transform:scale(.4) rotate(-8deg); opacity:0;} 60%{transform:scale(1.15) rotate(4deg); opacity:1;} 100%{transform:scale(1) rotate(0);}}
+  @keyframes splashText{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* =========================================================
+     MODAL / POPUP SYSTEM
+     ========================================================= */
+  #modal-overlay{
+    position:fixed; inset:0; z-index:90; display:none;
+    align-items:center; justify-content:center; padding:24px;
+    background:rgba(10,6,20,.55); backdrop-filter:blur(3px);
+  }
+  #modal-overlay.show{display:flex; animation:fadeSlide .25s ease;}
+  .modal-card{
+    background:var(--surface, #1D1530); border:2px solid var(--stroke,#3A2C55);
+    border-radius:26px; padding:26px 22px; max-width:380px; width:100%;
+    text-align:center; animation:modalPop .35s cubic-bezier(.34,1.56,.64,1);
+    color:var(--cream,#F4EEFF);
+  }
+  @keyframes modalPop{0%{transform:scale(.7); opacity:0;} 100%{transform:scale(1); opacity:1;}}
+  .modal-emoji{font-size:46px; margin-bottom:6px;}
+  .modal-title{font-family:'Unbounded'; font-weight:600; font-size:20px; margin:0 0 6px;}
+  .modal-sub{font-size:13px; color:var(--muted,#A79AC6); margin:0 0 18px;}
+
+  /* =========================================================
+     LIVE ROOM VITALS — vibing counter + typing indicator
+     ========================================================= */
+  .live-row{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--muted); margin:-6px 0 10px;}
+  .live-dot{width:7px; height:7px; border-radius:50%; background:#6EE7B7; box-shadow:0 0 0 0 rgba(110,231,183,.6); animation:livePulse 1.8s infinite;}
+  @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(110,231,183,.55);} 70%{box-shadow:0 0 0 7px rgba(110,231,183,0);} 100%{box-shadow:0 0 0 0 rgba(110,231,183,0);}}
+  .typing-row{display:none; align-items:center; gap:6px; font-size:11px; color:var(--muted); margin-bottom:6px; font-style:italic;}
+  .typing-row.show{display:flex;}
+  .typing-dots span{display:inline-block; width:4px; height:4px; border-radius:50%; background:var(--muted); margin:0 1px; animation:typingBounce 1s infinite;}
+  .typing-dots span:nth-child(2){animation-delay:.15s;} .typing-dots span:nth-child(3){animation-delay:.3s;}
+  @keyframes typingBounce{0%,60%,100%{transform:translateY(0); opacity:.5;} 30%{transform:translateY(-3px); opacity:1;}}
+
+  /* =========================================================
+     CONFETTI BURST
+     ========================================================= */
+  .confetti-piece{position:fixed; z-index:95; font-size:16px; pointer-events:none; animation:confettiFall 1.1s ease-out forwards;}
+  @keyframes confettiFall{0%{transform:translate(0,0) rotate(0deg) scale(1); opacity:1;} 100%{transform:translate(var(--dx),var(--dy)) rotate(var(--dr)); opacity:0;}}
+
+  /* =========================================================
+     INTRO / EXPLAINER CAROUSEL
+     ========================================================= */
+  #screen-intro{justify-content:space-between;}
+  .intro-skip{align-self:flex-end; color:var(--muted); font-size:13px; cursor:pointer; background:none; border:none; font-family:'Space Grotesk';}
+  .intro-slide{display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+  .intro-slide.on{display:flex; animation:fadeSlide .4s ease;}
+  .intro-emoji{font-size:60px; margin-bottom:18px;}
+  .intro-title{font-family:'Unbounded'; font-weight:600; font-size:24px; margin:0 0 10px; line-height:1.25;}
+  .intro-desc{color:var(--muted); font-size:14px; max-width:320px; line-height:1.5;}
+  .intro-mockrow{display:flex; gap:8px; margin-top:20px; flex-wrap:wrap; justify-content:center;}
+  .intro-chip{background:var(--surface-2); border:1.5px solid var(--stroke); border-radius:999px; padding:8px 14px; font-size:12px; font-family:'Space Mono'; text-transform:uppercase; letter-spacing:.03em;}
+  .intro-chip.pink{border-color:var(--coral); color:var(--coral);}
+  .intro-chip.lime{border-color:var(--lime); color:var(--lime);}
+  .intro-chip.yellow{border-color:var(--yellow); color:var(--yellow);}
+  .intro-dots{display:flex; gap:6px; justify-content:center; margin:18px 0;}
+  .intro-dots span{width:8px; height:8px; border-radius:50%; background:var(--stroke);}
+  .intro-dots span.on{background:var(--lime); width:22px; border-radius:6px; transition:all .3s ease;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- INTRO / EXPLAINER -->
+  <div class="screen active" id="screen-intro">
+    <button class="intro-skip" onclick="finishIntro()">meh, skip →</button>
+
+    <div class="intro-slide on" id="intro-1">
+      <div class="intro-emoji">🫠</div>
+      <h1 class="intro-title">welcome to your <span style="color:var(--lime)">mess era</span></h1>
+      <p class="intro-desc">stalked an ex's story, cried in the office bathroom, screamed into a pillow — whatever it is, drop the filter. no followers, no real name, zero judgement.</p>
+    </div>
+
+    <div class="intro-slide" id="intro-2">
+      <div class="intro-emoji">🎪</div>
+      <h1 class="intro-title">heartbreak ≠ toxic boss ≠ 3am spiral</h1>
+      <p class="intro-desc">so why should they look the same? every room switches up its whole vibe — colours, energy, chaos level — to match exactly what you're carrying.</p>
+      <div class="intro-mockrow">
+        <span class="intro-chip pink">💔 crying era</span>
+        <span class="intro-chip yellow">🏢 my boss sucks</span>
+        <span class="intro-chip lime">🎭 unhinged bakchodi</span>
+      </div>
+    </div>
+
+    <div class="intro-slide" id="intro-3">
+      <div class="intro-emoji">📱</div>
+      <h1 class="intro-title">it's basically <span style="color:var(--yellow)">live</span>. people reply. fast.</h1>
+      <p class="intro-desc">real strangers, typing back in real time, at 3am, no cap. rack up comfort points and badges just for showing up as yourself.</p>
+    </div>
+
+    <div>
+      <div class="intro-dots">
+        <span class="on" id="idot1"></span><span id="idot2"></span><span id="idot3"></span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="back-btn" id="intro-back-btn" style="display:none; flex-shrink:0;" onclick="introPrev()">←</div>
+        <button class="btn btn-accent" id="intro-next-btn" onclick="introNext()" style="flex:1;">okay next 👉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="screen" id="screen-login">
+    <div class="blob-wrap" style="position:relative;">
+      <svg class="blob" viewBox="0 0 200 200">
+        <path fill="#9B6BFF" d="M100,24 C146,20 178,56 180,98 C182,142 150,178 100,180 C50,178 20,142 22,98 C24,56 54,28 100,24 Z"/>
+        <circle cx="72" cy="94" r="8" fill="#160C29"/>
+        <circle cx="128" cy="94" r="8" fill="#160C29"/>
+        <path d="M75,120 Q100,142 125,120" stroke="#160C29" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="55" cy="106" r="9" fill="#FF6E9E" opacity="0.55"/>
+        <circle cx="145" cy="106" r="9" fill="#FF6E9E" opacity="0.55"/>
+      </svg>
+    </div>
+    <h1 class="brand">notsick<span class="dot">.</span></h1>
+    <p class="tagline">You're <span class="hi">not sick</span>.<br>You're human.</p>
+    <p class="sub">the internet's messiest, softest corner — vent, spiral, cackle, cry, repeat.</p>
+    <div class="login-card">
+      <label>pick a nickname</label>
+      <input id="login-name" type="text" placeholder="e.g. MysticSoul, quietstorm23" maxlength="20">
+      <button class="btn btn-accent" onclick="handleLogin()">let's gooo 🔓</button>
+    </div>
+    <p class="sub" style="margin-top:16px;">no last name, no LinkedIn energy, no fake smiley 🙂 required.</p>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div class="screen" id="screen-onboarding">
+    <div class="step-dots"><span id="dot1" class="on"></span><span id="dot2"></span></div>
+    <div id="ob-step-1">
+      <h2>Pick your vibe today 🫧</h2>
+      <p class="sub">We'll personalise your space (changeable anytime)</p>
+      <div class="vibe-grid" id="vibe-grid"></div>
+      <button class="btn btn-primary" onclick="goStep2()">Next</button>
+    </div>
+    <div id="ob-step-2" style="display:none;">
+      <div class="top-back-row"><div class="back-btn" onclick="goStep1()">←</div></div>
+      <h2>ok but why are you REALLY here 👀</h2>
+      <p class="sub">no sugarcoating, pick what's true rn</p>
+      <div class="chip-grid" id="tag-grid"></div>
+      <button class="btn btn-accent" onclick="finishOnboarding()">Continue</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen" id="screen-home">
+    <div class="topbar">
+      <div>
+        <div class="greet" id="home-greet">Hey Human 👋</div>
+        <div class="sub" style="margin:0;">how are you feeling?</div>
+      </div>
+      <div class="avatar" id="home-avatar" onclick="showScreen('profile')"></div>
+    </div>
+    <div class="points-pill">💜 <span id="points-display">0</span> comfort points<span class="streak-pill" id="streak-pill">🔥 <span id="streak-display">1</span> day streak</span></div>
+
+    <div class="card">
+      <h3>Mood check-in</h3>
+      <p>Tap what fits right now</p>
+      <div class="mood-row" id="mood-row"></div>
+    </div>
+
+    <div class="calm-card" onclick="showScreen('calm')">
+      <div class="ce">🫧</div>
+      <div>
+        <h3 style="margin:0 0 2px;">Calm Corner</h3>
+        <p style="margin:0; color:var(--muted); font-size:13px;">60 seconds of guided breathing</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-card qc-1" onclick="openRoomHub('rant')">
+        <div class="qe">💬</div><div class="qt">Rant Rooms</div>
+      </div>
+      <div class="quick-card qc-2" onclick="openRoomHub('bakchodi')">
+        <div class="qe">🎭</div><div class="qt">Bakchodi Sessions</div>
+      </div>
+      <div class="quick-card qc-3" onclick="showScreen('journal')">
+        <div class="qe">📓</div><div class="qt">Journal</div>
+      </div>
+      <div class="quick-card qc-4" onclick="showScreen('profile')">
+        <div class="qe">🌙</div><div class="qt">My Profile</div>
+      </div>
+    </div>
+
+    <div class="card rant-box">
+      <h3>Drop what's on your mind</h3>
+      <textarea id="quick-rant" placeholder="Write something... it'll post anonymously to Overthinking Adda"></textarea>
+      <button class="btn btn-lime" onclick="quickRant()">Post anonymously</button>
+    </div>
+  </div>
+
+  <!-- ROOM HUB -->
+  <div class="screen" id="screen-roomhub">
+    <div class="chat-header">
+      <div class="back-btn" onclick="showScreen('home')">←</div>
+      <h2 id="roomhub-title" style="margin:0;">Rooms</h2>
+    </div>
+    <div class="tabs">
+      <div class="tab" id="tab-rant" onclick="switchRoomTab('rant')">Rant Rooms</div>
+      <div class="tab" id="tab-bakchodi" onclick="switchRoomTab('bakchodi')">Bakchodi</div>
+    </div>
+    <div class="search-row"><span class="si">🔍</span><input id="room-search" type="text" placeholder="Search rooms..." oninput="renderRoomList()"></div>
+    <div id="room-list"></div>
+  </div>
+
+  <!-- CALM CORNER -->
+  <div class="screen" id="screen-calm">
+    <div class="chat-header">
+      <div class="back-btn" onclick="stopBreathing(); showScreen('home')">←</div>
+      <h2 style="margin:0;">Calm Corner 🫧</h2>
+    </div>
+    <p class="sub" style="text-align:center; margin-top:6px;">Follow the circle. In for 4, out for 4.</p>
+    <div class="breath-circle" id="breath-circle">Breathe</div>
+    <p class="sub" id="breath-count" style="text-align:center;">Tap start when you're ready</p>
+    <button class="btn btn-primary" id="breath-btn" onclick="toggleBreathing()">Start</button>
+  </div>
+
+  <!-- CHAT -->
+  <div class="screen" id="screen-chat">
+    <div class="chat-header">
+      <div class="back-btn" onclick="leaveChat()">←</div>
+      <div>
+        <h2 id="chat-title" style="margin:0; font-size:17px;">Room</h2>
+        <div class="sub" id="chat-count" style="margin:0;">-- in room</div>
+      </div>
+    </div>
+    <div class="live-row"><span class="live-dot"></span><span id="live-count-text">-- vibing here now</span></div>
+    <div class="chat-scroll" id="chat-scroll"></div>
+    <div class="typing-row" id="typing-row"><span id="typing-name">someone</span>&nbsp;is typing<span class="typing-dots"><span></span><span></span><span></span></span></div>
+    <div class="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Type anonymously..." maxlength="300" onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div class="screen" id="screen-journal">
+    <div class="chat-header">
+      <div class="back-btn" onclick="showScreen('home')">←</div>
+      <h2 style="margin:0;">My Journal 📓</h2>
+    </div>
+    <div class="card" id="journal-form-card">
+      <input id="journal-title" type="text" placeholder="Title (optional)" style="margin-bottom:10px;">
+      <textarea id="journal-text" placeholder="Dear me..."></textarea>
+      <button class="btn btn-lime" style="margin-top:10px;" onclick="addJournalEntry()">Save entry</button>
+    </div>
+    <div id="journal-list"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="chat-header">
+      <div class="back-btn" onclick="showScreen('home')">←</div>
+      <h2 style="margin:0;">Profile</h2>
+    </div>
+    <div class="profile-head">
+      <div class="profile-avatar" id="profile-avatar"></div>
+      <div>
+        <div class="display" id="profile-name" style="font-size:19px;"></div>
+        <div class="sub" id="profile-joined" style="margin:0;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>💜 <span id="profile-points">0</span> comfort points</h3>
+      <p>Keep showing up for yourself and others.</p>
+    </div>
+    <div class="card">
+      <h3>Badges</h3>
+      <div class="badge-grid" id="badge-grid"></div>
+    </div>
+    <button class="btn btn-ghost" onclick="logout()">Log out</button>
+  </div>
+
+</div>
+
+<div class="navbar" id="navbar" style="display:none;">
+  <button class="navbtn" data-s="home" onclick="showScreen('home')"><span class="ne">🏠</span>Home</button>
+  <button class="navbtn" data-s="roomhub" onclick="openRoomHub('rant')"><span class="ne">💬</span>Rooms</button>
+  <button class="navbtn" data-s="journal" onclick="showScreen('journal')"><span class="ne">📓</span>Journal</button>
+  <button class="navbtn" data-s="profile" onclick="showScreen('profile')"><span class="ne">🙂</span>Profile</button>
+</div>
+
+<div id="toast"></div>
+
+<!-- ROOM ENTRY SPLASH -->
+<div id="room-enter">
+  <div class="re-emoji" id="re-emoji">💬</div>
+  <div class="re-text" id="re-text">Entering room...</div>
+  <div class="re-sub" id="re-sub">settling into the vibe</div>
+</div>
+
+<!-- MODAL / POPUP -->
+<div id="modal-overlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card" id="modal-card"></div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const VIBES = [
+  {k:'happy', e:'😄', l:'Happy', c:'#FFD400'}, {k:'meh', e:'😐', l:'Meh', c:'#B9AEB8'}, {k:'sad', e:'😢', l:'Sad', c:'#7CC3FF'},
+  {k:'anxious', e:'😰', l:'Anxious', c:'#9B6BFF'}, {k:'angry', e:'😡', l:'Angry', c:'#FF6E9E'}, {k:'overwhelmed', e:'🥴', l:'A lot', c:'#D6FF4A'}
+];
+const MOOD_RESPONSES = {
+  happy:"okay hi sunshine ☀️ hope it lasts", meh:"meh is valid. no notes needed",
+  sad:"sitting with you on this one 🌧️", anxious:"brain's doing a lot rn. we see you",
+  angry:"go off, rage responsibly here 🔥", overwhelmed:"one thing at a time. we got you 🥴"
+};
+const TAGS = ['going through it fr','2am overthinking spiral','just got my heart smashed','my job is toxic af','parents don\'t get me','running on empty (burnt tf out)','quarter-life crisis vibes','need to scream into the void','honestly idk, just here'];
+
+const RANT_ROOMS = [
+  {id:'heartbreak', name:'Heartbreak Club', e:'💔', d:'For the ones nursing a broken heart.'},
+  {id:'toxic-workplace', name:'Toxic Workplace', e:'🏢', d:'Vent about that job, boss, or team.'},
+  {id:'parents', name:'Parents Don\'t Understand', e:'🏠', d:'When home doesn\'t feel like home.'},
+  {id:'burnout', name:'Burnout', e:'🔥', d:'Running on empty? You\'re not alone.'},
+  {id:'loneliness', name:'Loneliness', e:'🌧️', d:'For the quiet, heavy nights.'},
+  {id:'overthinking', name:'Overthinking Adda', e:'🌀', d:'Spiral with people who get it.'},
+  {id:'period-rage', name:'Period Rage Room', e:'🩸', d:'Rage, cramps, chocolate, repeat.'},
+  {id:'quarter-life', name:'Quarter-Life Crisis', e:'🎢', d:'20s are chaos. Let\'s talk about it.'}
+];
+const BAKCHODI_ROOMS = [
+  {id:'meme-sessions', name:'Meme Sessions', e:'😂', d:'Pure unfiltered chaos and memes.'},
+  {id:'dark-humor', name:'Dark Humor Room', e:'💀', d:'Too soon? Never.'},
+  {id:'3am-nonsense', name:'3AM Nonsense Calls', e:'🌙', d:'Because late-night hits different.'},
+  {id:'comforting-strangers', name:'Comforting Strangers', e:'🫂', d:'Kind words from people you\'ve never met.'},
+  {id:'emotional-gaming', name:'Emotional Gaming', e:'🎮', d:'Rage-quit together, then vibe.'},
+  {id:'introvert-hangout', name:'Introvert Hangout', e:'🐚', d:'Low effort, high comfort.'}
+];
+const AVATAR_COLORS = ['#9B6BFF','#FF6E9E','#FFCE45','#D6FF4A','#6EE7B7','#7CC3FF'];
+
+/* Every room gets its own interface personality */
+const ROOM_THEME = {
+  'heartbreak':'t-rose', 'toxic-workplace':'t-steel', 'parents':'t-sunset',
+  'burnout':'t-sage', 'loneliness':'t-midnight', 'overthinking':'t-violetsoft',
+  'period-rage':'t-blush', 'quarter-life':'t-candy',
+  'meme-sessions':'t-bakchodi', 'dark-humor':'t-bakchodi', '3am-nonsense':'t-bakchodi',
+  'comforting-strangers':'t-bakchodi', 'emotional-gaming':'t-bakchodi', 'introvert-hangout':'t-bakchodi'
+};
+const ROOM_EMOJI = {'heartbreak':'💔','toxic-workplace':'🏢','parents':'🏠','burnout':'🔥','loneliness':'🌧️','overthinking':'🌀','period-rage':'🩸','quarter-life':'🎢',
+  'meme-sessions':'😂','dark-humor':'💀','3am-nonsense':'🌙','comforting-strangers':'🫂','emotional-gaming':'🎮','introvert-hangout':'🐚'};
+const GHOST_NAMES = ['quietstorm','mysticsoul','tiredtoday','justvibing','nightowl22','soft_chaos','overthinker9','lowkeysad','randomhuman','moonlit_mess'];
+const GHOST_LINES = [
+  "same energy honestly", "sending you strength 💜", "this room gets it fr",
+  "not me relating to this so hard", "you're allowed to feel this", "okay but who else is up rn",
+  "this is exactly why i come here", "deep breaths, we got you", "lol i needed this today",
+  "no notes, big same", "rooting for you from here", "the way this hit different"
+];
+let ghostTimer = null;
+let liveCountTimer = null;
+let typingTimer = null;
+
+/* ================= STATE ================= */
+let currentUser = null;
+let profile = null;
+let obVibe = null;
+let obTags = [];
+let currentRoomTab = 'rant';
+let currentRoomId = null;
+let chatPollTimer = null;
+
+/* ================= STORAGE HELPERS ================= */
+async function getStore(key, shared=false){
+  try{
+    const res = await window.storage.get(key, shared);
+    return res ? JSON.parse(res.value) : null;
+  }catch(e){ return null; }
+}
+async function setStore(key, value, shared=false){
+  try{
+    const res = await window.storage.set(key, JSON.stringify(value), shared);
+    return !!res;
+  }catch(e){ console.error('storage error', e); return false; }
+}
+
+/* ================= INTRO CAROUSEL ================= */
+let introStep = 1;
+function introNext(){
+  if(introStep >= 3){ finishIntro(); return; }
+  document.getElementById('intro-'+introStep).classList.remove('on');
+  document.getElementById('idot'+introStep).classList.remove('on');
+  introStep++;
+  document.getElementById('intro-'+introStep).classList.add('on');
+  document.getElementById('idot'+introStep).classList.add('on');
+  document.getElementById('intro-next-btn').textContent = introStep===3 ? "take me in 🔓" : "okay next 👉";
+  document.getElementById('intro-back-btn').style.display = introStep>1 ? 'flex' : 'none';
+}
+function introPrev(){
+  if(introStep <= 1) return;
+  document.getElementById('intro-'+introStep).classList.remove('on');
+  document.getElementById('idot'+introStep).classList.remove('on');
+  introStep--;
+  document.getElementById('intro-'+introStep).classList.add('on');
+  document.getElementById('idot'+introStep).classList.add('on');
+  document.getElementById('intro-next-btn').textContent = 'okay next 👉';
+  document.getElementById('intro-back-btn').style.display = introStep>1 ? 'flex' : 'none';
+}
+function finishIntro(){
+  showScreen('login');
+}
+
+/* ================= MODAL / POPUP ================= */
+function showModal(html){
+  document.getElementById('modal-card').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('show');
+}
+function celebrateBadge(emoji, label){
+  showModal(`
+    <div class="modal-emoji">${emoji}</div>
+    <div class="modal-title">Badge unlocked!</div>
+    <div class="modal-sub">${label} — you earned it by just showing up.</div>
+    <button class="btn btn-lime" onclick="closeModal()">Nice 💜</button>
+  `);
+  launchConfetti();
+}
+function launchConfetti(){
+  const pieces = ['💜','✨','💛','🌸','🔥','💚'];
+  for(let i=0;i<16;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.textContent = pieces[Math.floor(Math.random()*pieces.length)];
+    el.style.left = (45 + Math.random()*10) + 'vw';
+    el.style.top = (35 + Math.random()*10) + 'vh';
+    el.style.setProperty('--dx', (Math.random()*260-130)+'px');
+    el.style.setProperty('--dy', (Math.random()*-220-40)+'px');
+    el.style.setProperty('--dr', (Math.random()*360-180)+'deg');
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 1200);
+  }
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('on', b.dataset.s===name));
+  if(name !== 'chat' && chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer=null; }
+  if(name === 'journal') renderJournal();
+  if(name === 'profile') renderProfile();
+}
+function colorFor(name){
+  let h=0; for(let i=0;i<name.length;i++) h = name.charCodeAt(i) + ((h<<5)-h);
+  return AVATAR_COLORS[Math.abs(h)%AVATAR_COLORS.length];
+}
+function initials(name){ return (name||'?').trim().slice(0,2).toUpperCase(); }
+
+/* ================= LOGIN ================= */
+async function handleLogin(){
+  const raw = document.getElementById('login-name').value.trim();
+  if(!raw){ toast('Type a nickname first 💜'); return; }
+  currentUser = raw;
+  const key = 'profile:'+raw.toLowerCase();
+  let p = await getStore(key, false);
+  if(!p){
+    p = {
+      username: raw, avatarColor: colorFor(raw), vibe:null, tags:[],
+      comfortPoints:0, joinedAt: Date.now(),
+      journalCount:0, messagesSent:0, moodsLogged:0
+    };
+    await setStore(key, p, false);
+    profile = p;
+    buildVibeGrid(); buildTagGrid();
+    showScreen('onboarding');
+  }else{
+    profile = p;
+    enterApp();
+  }
+}
+function logout(){
+  currentUser = null; profile = null;
+  document.getElementById('navbar').style.display='none';
+  document.getElementById('login-name').value='';
+  showScreen('login');
+}
+
+/* ================= ONBOARDING ================= */
+function buildVibeGrid(){
+  const g = document.getElementById('vibe-grid');
+  g.innerHTML = VIBES.map(v=>`<div class="vibe-card" data-k="${v.k}" style="--mc:${v.c}" onclick="pickVibe('${v.k}')"><span class="e">${v.e}</span>${v.l}</div>`).join('');
+}
+function pickVibe(k){
+  obVibe = k;
+  document.querySelectorAll('.vibe-card').forEach(c=>c.classList.toggle('on', c.dataset.k===k));
+}
+function buildTagGrid(){
+  const g = document.getElementById('tag-grid');
+  g.innerHTML = TAGS.map(t=>`<div class="chip" data-t="${t}" onclick="toggleTag('${t.replace(/'/g,"\\'")}')">${t}</div>`).join('');
+}
+function toggleTag(t){
+  const idx = obTags.indexOf(t);
+  if(idx>-1) obTags.splice(idx,1); else { obTags.push(t); toast(TAG_RESPONSES[t] || "noted 👀"); }
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', obTags.includes(c.dataset.t)));
+}
+function goStep2(){
+  if(!obVibe){ toast('Pick a vibe first 🫧'); return; }
+  document.getElementById('ob-step-1').style.display='none';
+  document.getElementById('ob-step-2').style.display='block';
+  document.getElementById('dot1').classList.remove('on');
+  document.getElementById('dot2').classList.add('on');
+}
+function goStep1(){
+  document.getElementById('ob-step-2').style.display='none';
+  document.getElementById('ob-step-1').style.display='block';
+  document.getElementById('dot2').classList.remove('on');
+  document.getElementById('dot1').classList.add('on');
+}
+async function finishOnboarding(){
+  profile.vibe = obVibe;
+  profile.tags = obTags;
+  await setStore('profile:'+currentUser.toLowerCase(), profile, false);
+  enterApp();
+}
+
+/* ================= APP SHELL ================= */
+function enterApp(){
+  document.getElementById('navbar').style.display='flex';
+  const hour = new Date().getHours();
+  const greet = hour<12 ? 'Good morning' : hour<18 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('home-greet').textContent = `${greet}, ${profile.username} 👋`;
+  const av = document.getElementById('home-avatar');
+  av.style.background = profile.avatarColor; av.textContent = initials(profile.username);
+  buildMoodRow();
+  updateStreak();
+  refreshPoints();
+  showScreen('home');
+}
+function updateStreak(){
+  const today = new Date().toDateString();
+  if(profile.lastActive !== today){
+    const yesterday = new Date(Date.now()-86400000).toDateString();
+    profile.streak = (profile.lastActive === yesterday) ? (profile.streak||0)+1 : 1;
+    profile.lastActive = today;
+    saveProfile();
+  }
+  document.getElementById('streak-display').textContent = profile.streak || 1;
+}
+function refreshPoints(gain){
+  document.getElementById('points-display').textContent = profile.comfortPoints;
+  if(gain){
+    const pill = document.querySelector('.points-pill');
+    const pop = document.createElement('span');
+    pop.className='points-pop'; pop.textContent = '+'+gain;
+    pop.style.left = '10px'; pop.style.top='-4px';
+    pill.appendChild(pop);
+    setTimeout(()=>pop.remove(), 900);
+  }
+}
+async function saveProfile(){
+  await setStore('profile:'+currentUser.toLowerCase(), profile, false);
+}
+
+/* ================= MOOD ================= */
+function buildMoodRow(){
+  const row = document.getElementById('mood-row');
+  row.innerHTML = VIBES.map(v=>`<div class="mood-btn" data-k="${v.k}" style="--mc:${v.c}" onclick="logMood('${v.k}','${v.e}')">${v.e}<span>${v.l}</span></div>`).join('');
+}
+async function logMood(k,e){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.toggle('picked', b.dataset.k===k));
+  const moods = (await getStore('moods:'+currentUser.toLowerCase(), false)) || [];
+  moods.push({mood:k, emoji:e, time:Date.now()});
+  await setStore('moods:'+currentUser.toLowerCase(), moods, false);
+  profile.moodsLogged = (profile.moodsLogged||0)+1;
+  profile.comfortPoints += 5;
+  await saveProfile();
+  refreshPoints(5);
+  toast((MOOD_RESPONSES[k] || "logged 💜") + "  +5 pts");
+}
+
+/* ================= QUICK RANT ================= */
+async function quickRant(){
+  const txt = document.getElementById('quick-rant').value.trim();
+  if(!txt){ toast('Write something first'); return; }
+  await postMessage('overthinking', txt);
+  document.getElementById('quick-rant').value='';
+  toast('Posted to Overthinking Adda 🌀');
+}
+
+/* ================= ROOMS ================= */
+function openRoomHub(tab){
+  currentRoomTab = tab;
+  showScreen('roomhub');
+  switchRoomTab(tab);
+}
+function switchRoomTab(tab){
+  currentRoomTab = tab;
+  document.getElementById('tab-rant').classList.toggle('on', tab==='rant');
+  document.getElementById('tab-bakchodi').classList.toggle('on', tab==='bakchodi');
+  document.getElementById('roomhub-title').textContent = tab==='rant' ? 'Rant Rooms' : 'Bakchodi Sessions';
+  renderRoomList();
+}
+async function renderRoomList(){
+  let rooms = currentRoomTab==='rant' ? RANT_ROOMS : BAKCHODI_ROOMS;
+  const q = (document.getElementById('room-search')?.value || '').trim().toLowerCase();
+  if(q) rooms = rooms.filter(r=> r.name.toLowerCase().includes(q) || r.d.toLowerCase().includes(q));
+  const list = document.getElementById('room-list');
+  if(rooms.length===0){
+    list.innerHTML = '<div class="empty-note">No rooms match that search 🔍</div>';
+    return;
+  }
+  list.innerHTML = rooms.map(r=>`<div class="room-card ${ROOM_THEME[r.id]||''}" onclick="openRoom('${r.id}','${r.name.replace(/'/g,"\\'")}')">
+      <div class="room-emoji">${r.e}</div>
+      <div style="flex:1;">
+        <p class="room-name">${r.name}</p>
+        <p class="room-desc">${r.d}</p>
+        <p class="room-count" id="count-${r.id}">loading...</p>
+      </div>
+    </div>`).join('');
+  for(const r of rooms){
+    const msgs = (await getStore('chat:'+r.id, true)) || [];
+    const el = document.getElementById('count-'+r.id);
+    if(el) el.textContent = msgs.length + ' messages · join the vibe';
+  }
+}
+
+/* ================= CHAT ================= */
+async function openRoom(id, name){
+  currentRoomId = id;
+  const theme = ROOM_THEME[id] || 't-bakchodi';
+  const emoji = ROOM_EMOJI[id] || '💬';
+
+  // themed splash transition — sets the mood before the room even appears
+  const splash = document.getElementById('room-enter');
+  splash.className = theme; splash.classList.add('show');
+  document.getElementById('re-emoji').textContent = emoji;
+  document.getElementById('re-text').textContent = 'Entering ' + name;
+  document.getElementById('re-sub').textContent = 'settling into the vibe...';
+
+  const chatScreen = document.getElementById('screen-chat');
+  chatScreen.className = 'screen ' + theme;
+  document.getElementById('chat-title').textContent = name;
+
+  await new Promise(r=>setTimeout(r, 650));
+  splash.classList.remove('show');
+  showScreen('chat');
+  await renderChat(true);
+
+  if(chatPollTimer) clearInterval(chatPollTimer);
+  chatPollTimer = setInterval(()=>renderChat(false), 4000);
+
+  startLiveCounter(id);
+  startGhostActivity(id);
+}
+function leaveChat(){
+  if(chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer=null; }
+  if(ghostTimer){ clearTimeout(ghostTimer); ghostTimer=null; }
+  if(liveCountTimer){ clearInterval(liveCountTimer); liveCountTimer=null; }
+  if(typingTimer){ clearTimeout(typingTimer); typingTimer=null; }
+  document.getElementById('typing-row').classList.remove('show');
+  showScreen('roomhub');
+}
+
+/* ---- makes the room feel alive: a soft live counter + occasional typing + ghost lines ---- */
+function roomSeedNumber(id){
+  let h=0; for(let i=0;i<id.length;i++) h = id.charCodeAt(i) + ((h<<5)-h);
+  return Math.abs(h)%9 + 3; // 3–11 base "people"
+}
+function startLiveCounter(id){
+  const base = roomSeedNumber(id);
+  const el = document.getElementById('live-count-text');
+  const set = ()=>{ const n = base + Math.floor(Math.random()*3); el.textContent = n + ' vibing here now'; };
+  set();
+  if(liveCountTimer) clearInterval(liveCountTimer);
+  liveCountTimer = setInterval(set, 6000);
+}
+function startGhostActivity(id){
+  const scheduleNext = ()=>{
+    const delay = 14000 + Math.random()*20000;
+    ghostTimer = setTimeout(async ()=>{
+      if(currentRoomId !== id) return;
+      showTyping();
+      setTimeout(async ()=>{
+        if(currentRoomId !== id) return;
+        hideTyping();
+        const name = GHOST_NAMES[Math.floor(Math.random()*GHOST_NAMES.length)];
+        const line = GHOST_LINES[Math.floor(Math.random()*GHOST_LINES.length)];
+        const msgs = (await getStore('chat:'+id, true)) || [];
+        msgs.push({user:name, text:line, time:Date.now()});
+        await setStore('chat:'+id, msgs, true);
+        lastRenderedCount = -1;
+        await renderChat(true);
+      }, 1600 + Math.random()*1200);
+      scheduleNext();
+    }, delay);
+  };
+  scheduleNext();
+}
+function showTyping(){
+  const names = GHOST_NAMES;
+  document.getElementById('typing-name').textContent = names[Math.floor(Math.random()*names.length)];
+  document.getElementById('typing-row').classList.add('show');
+}
+function hideTyping(){
+  document.getElementById('typing-row').classList.remove('show');
+}
+let lastRenderedCount = -1;
+async function renderChat(force){
+  const msgs = (await getStore('chat:'+currentRoomId, true)) || [];
+  document.getElementById('chat-count').textContent = msgs.length + ' messages in this room';
+  if(!force && msgs.length === lastRenderedCount) return;
+  lastRenderedCount = msgs.length;
+  const scroll = document.getElementById('chat-scroll');
+  if(msgs.length === 0){
+    scroll.innerHTML = '<div class="empty-note">No one\'s said anything yet. Be the first to break the silence 🌙</div>';
+    return;
+  }
+  scroll.innerHTML = msgs.map(m=>{
+    const mine = m.user === currentUser;
+    const time = new Date(m.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    return `<div class="msg ${mine?'mine':'other'}">
+      <div class="who">${mine?'You':m.user} · ${time}</div>
+      ${escapeHtml(m.text)}
+    </div>`;
+  }).join('');
+  scroll.scrollTop = scroll.scrollHeight;
+}
+async function postMessage(roomId, text){
+  const msgs = (await getStore('chat:'+roomId, true)) || [];
+  msgs.push({user: currentUser, text: text, time: Date.now()});
+  await setStore('chat:'+roomId, msgs, true);
+  profile.messagesSent = (profile.messagesSent||0)+1;
+  profile.comfortPoints += 2;
+  await saveProfile();
+  refreshPoints(2);
+}
+async function sendMessage(){
+  const input = document.getElementById('chat-input');
+  const txt = input.value.trim();
+  if(!txt) return;
+  input.value='';
+  await postMessage(currentRoomId, txt);
+  lastRenderedCount = -1;
+  await renderChat(true);
+}
+function escapeHtml(str){
+  const d = document.createElement('div'); d.textContent = str; return d.innerHTML;
+}
+
+/* ================= JOURNAL ================= */
+async function addJournalEntry(){
+  const title = document.getElementById('journal-title').value.trim() || 'Untitled';
+  const text = document.getElementById('journal-text').value.trim();
+  if(!text){ toast('Write something to save'); return; }
+  const entries = (await getStore('journal:'+currentUser.toLowerCase(), false)) || [];
+  entries.unshift({id:Date.now(), title, text, time:Date.now()});
+  await setStore('journal:'+currentUser.toLowerCase(), entries, false);
+  document.getElementById('journal-title').value='';
+  document.getElementById('journal-text').value='';
+  profile.journalCount = (profile.journalCount||0)+1;
+  profile.comfortPoints += 8;
+  await saveProfile();
+  toast('Entry saved 📓 +8 comfort points');
+  renderJournal();
+}
+async function renderJournal(){
+  const entries = (await getStore('journal:'+currentUser.toLowerCase(), false)) || [];
+  const list = document.getElementById('journal-list');
+  if(entries.length===0){
+    list.innerHTML = '<p class="sub" style="text-align:center; margin-top:20px;">Your journal is empty. Whenever you\'re ready.</p>';
+    return;
+  }
+  list.innerHTML = entries.map(e=>{
+    const d = new Date(e.time);
+    return `<div class="journal-entry">
+      <h4>${escapeHtml(e.title)}</h4>
+      <div class="jdate">${d.toLocaleDateString()} · ${d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div>
+      <p>${escapeHtml(e.text)}</p>
+    </div>`;
+  }).join('');
+}
+
+/* ================= PROFILE ================= */
+function renderProfile(){
+  const av = document.getElementById('profile-avatar');
+  av.style.background = profile.avatarColor; av.textContent = initials(profile.username);
+  document.getElementById('profile-name').textContent = profile.username;
+  document.getElementById('profile-joined').textContent = 'Member since ' + new Date(profile.joinedAt).toLocaleDateString();
+  document.getElementById('profile-points').textContent = profile.comfortPoints;
+  const badges = [];
+  if((profile.journalCount||0)>=1) badges.push({e:'📓',l:'Journal Starter'});
+  if((profile.messagesSent||0)>=5) badges.push({e:'💬',l:'Rant Supporter'});
+  if((profile.moodsLogged||0)>=3) badges.push({e:'🌙',l:'Mood Tracker'});
+  if((profile.comfortPoints||0)>=100) badges.push({e:'💜',l:'Kind Soul'});
+  if((profile.messagesSent||0)>=1) badges.push({e:'🫂',l:'Safe Listener'});
+  const grid = document.getElementById('badge-grid');
+  grid.innerHTML = badges.length ? badges.map(b=>`<div class="badge"><span class="be">${b.e}</span>${b.l}</div>`).join('')
+    : '<p class="sub">Keep showing up to unlock badges.</p>';
+
+  const seen = profile.seenBadges || [];
+  const fresh = badges.filter(b=> !seen.includes(b.l));
+  if(fresh.length){
+    profile.seenBadges = badges.map(b=>b.l);
+    saveProfile();
+    celebrateBadge(fresh[0].e, fresh[0].l);
+  }
+}
+
+/* ================= CALM CORNER ================= */
+const TAG_RESPONSES = {
+  'going through it fr': "same tbh. you're in the right place 💜",
+  '2am overthinking spiral': "the spiral has an exit, come find it here 🌀",
+  'just got my heart smashed': "ouch. we got a whole room just for this 💔",
+  'my job is toxic af': "vent it out, we won't tell your boss 🏢",
+  'parents don\'t get me': "loud and clear. this space gets it 🏠",
+  'running on empty (burnt tf out)': "permission to do absolutely nothing, granted 🔋",
+  'quarter-life crisis vibes': "20-somethings, assemble 🎢",
+  'need to scream into the void': "the void is listening 📢",
+  'honestly idk, just here': "no reason needed. welcome anyway 🫂"
+};
+let breathTimer = null, breathPhase = 0, breathCycles = 0;
+function toggleBreathing(){
+  const btn = document.getElementById('breath-btn');
+  if(breathTimer){ stopBreathing(); return; }
+  btn.textContent = 'Stop';
+  breathCycles = 0;
+  runBreathCycle();
+}
+function runBreathCycle(){
+  const circle = document.getElementById('breath-circle');
+  const label = document.getElementById('breath-count');
+  const phases = [
+    {cls:'in', text:'Breathe in...'},
+    {cls:'out', text:'Breathe out...'}
+  ];
+  const step = () => {
+    const p = phases[breathPhase % 2];
+    circle.className = 'breath-circle ' + p.cls;
+    circle.textContent = p.cls==='in' ? 'In' : 'Out';
+    label.textContent = p.text + ' (' + (Math.floor(breathCycles/2)+1) + '/8)';
+    breathPhase++;
+    if(breathPhase >= 16){
+      stopBreathing();
+      label.textContent = 'Nice. You did it 💜';
+      profile.comfortPoints += 4;
+      saveProfile(); refreshPoints(4);
+      return;
+    }
+    breathCycles++;
+    breathTimer = setTimeout(step, 4000);
+  };
+  step();
+}
+function stopBreathing(){
+  if(breathTimer){ clearTimeout(breathTimer); breathTimer=null; }
+  breathPhase = 0; breathCycles = 0;
+  const circle = document.getElementById('breath-circle');
+  circle.className = 'breath-circle'; circle.textContent = 'Breathe';
+  const btn = document.getElementById('breath-btn');
+  if(btn) btn.textContent = 'Start';
+}
+
+document.getElementById('login-name').addEventListener('keydown', e=>{ if(e.key==='Enter') handleLogin(); });
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed:', err));
+    });
+  }
+</script>
+</body>
+</html>
