@@ -4,32 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>notsick.</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#110C1B">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="notsick.">
-<!-- Firebase-backed window.storage polyfill (only needed outside the Claude artifact preview) -->
-<script src="storage-firebase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Unbounded:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=Space+Mono&family=VT323&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#110C1B;
-    --bg-soft:#180F26;
-    --surface:#1D1530;
-    --surface-2:#271B3D;
-    --stroke:#3A2C55;
-    --violet:#9B6BFF;
-    --violet-deep:#7C4DFF;
-    --lime:#D6FF4A;
-    --coral:#FF6E9E;
+    --bg:#0A0A0C;
+    --bg-soft:#111114;
+    --surface:#17171B;
+    --surface-2:#1F1F25;
+    --stroke:#2A2A32;
+    --violet:#FF3D8A;
+    --violet-deep:#D6006B;
+    --lime:#D4FF3D;
+    --coral:#3DD6FF;
     --yellow:#FFCE45;
-    --cream:#F4EEFF;
-    --muted:#A79AC6;
-    --radius:20px;
+    --cream:#F5F5F0;
+    --muted:#8A8A95;
+    --radius:16px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -45,8 +36,8 @@
     content:"";
     position:fixed; inset:0;
     background-image:
-      radial-gradient(circle at 15% 20%, rgba(155,107,255,0.16), transparent 40%),
-      radial-gradient(circle at 85% 75%, rgba(255,110,158,0.12), transparent 45%),
+      radial-gradient(circle at 15% 20%, rgba(255,61,138,0.14), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(61,214,255,0.10), transparent 45%),
       radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 1px, transparent 1px);
     background-size:100% 100%, 100% 100%, 3px 3px;
     pointer-events:none;
@@ -98,7 +89,8 @@
   .breath-circle.in{transform:scale(1.35);}
   .breath-circle.out{transform:scale(0.85);}
   .brand{
-    display:flex; align-items:baseline; gap:2px; font-size:28px; margin:0;
+    display:flex; align-items:baseline; gap:4px; margin:0;
+    font-family:'Press Start 2P', monospace; font-size:16px; letter-spacing:-.02em;
   }
   .brand .dot{color:var(--lime);}
   .squiggle{
@@ -117,14 +109,14 @@
   .btn{
     font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:14px;
     text-transform:uppercase; letter-spacing:.05em;
-    border:none; border-radius:14px; padding:15px 22px;
+    border:2px solid #000; border-radius:10px; padding:15px 22px;
     cursor:pointer; width:100%;
     transition:transform .12s ease, filter .12s ease;
   }
   .btn:active{transform:scale(0.97); filter:brightness(0.94);}
-  .btn-primary{background:var(--violet); color:#160C29;}
-  .btn-accent{background:var(--yellow); color:#160C29;}
-  .btn-lime{background:var(--lime); color:#160C29;}
+  .btn-primary{background:var(--violet); color:#0A0A0C;}
+  .btn-accent{background:var(--yellow); color:#0A0A0C;}
+  .btn-lime{background:var(--lime); color:#0A0A0C;}
   .btn-ghost{background:transparent; color:var(--muted); border:1.5px solid var(--stroke);}
   .btn-sm{padding:10px 16px; font-size:12px; width:auto;}
 
@@ -180,7 +172,7 @@
   .avatar{
     width:40px; height:40px; border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    font-family:'Space Grotesk'; font-weight:700; font-size:14px; color:#160C29;
+    font-family:'Space Grotesk'; font-weight:700; font-size:14px; color:#0A0A0C;
     border:1.5px solid var(--stroke); cursor:pointer;
   }
   .points-pill{
@@ -208,50 +200,65 @@
 
   .quick-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px;}
   .quick-card{
-    border-radius:18px; padding:16px; cursor:pointer; min-height:88px;
+    border-radius:14px; padding:16px; cursor:pointer; min-height:88px;
     display:flex; flex-direction:column; justify-content:space-between;
-    border:1px solid rgba(0,0,0,.12); box-shadow:0 8px 24px rgba(10,6,20,.28);
+    border:2px solid #000; box-shadow:0 6px 18px rgba(0,0,0,.35);
     transition:transform .12s ease, box-shadow .15s ease; position:relative; overflow:hidden;
   }
   .quick-card:active{transform:scale(0.97);}
   .quick-card .qe{font-size:24px;}
-  .quick-card .qt{font-family:'Space Grotesk'; font-weight:700; font-size:13px; color:#160C29; text-transform:uppercase; letter-spacing:.03em;}
-  .qc-1{background:var(--coral);}
-  .qc-2{background:#3FE0FF;}
+  .quick-card .qt{font-family:'Space Grotesk'; font-weight:700; font-size:13px; color:#0A0A0C; text-transform:uppercase; letter-spacing:.03em;}
+  .qc-1{background:var(--violet);}
+  .qc-2{background:var(--coral);}
   .qc-3{background:var(--lime);}
-  .qc-4{background:var(--violet);}
+  .qc-4{background:#B24BFF;}
 
   .rant-box textarea{margin-bottom:10px;}
 
   /* ---------- Tabs ---------- */
   .tabs{display:flex; gap:8px; margin-bottom:14px;}
   .tab{flex:1; text-align:center; padding:10px; border-radius:12px; border:1.5px solid var(--stroke); cursor:pointer; font-family:'Space Grotesk'; font-weight:600; font-size:13px; color:var(--muted);}
-  .tab.on{background:var(--violet); color:#160C29; border-color:var(--violet);}
+  .tab.on{background:var(--violet); color:#0A0A0C; border-color:var(--violet);}
 
   .room-card{
-    display:flex; align-items:center; gap:12px;
-    background:var(--surface); border:1.5px solid var(--stroke); border-radius:16px;
-    padding:14px; margin-bottom:10px; cursor:pointer;
-    box-shadow:0 6px 18px rgba(10,6,20,.18);
+    display:flex; align-items:center; gap:12px; position:relative; overflow:hidden;
+    background:var(--surface); border:2px solid #000; border-left:5px solid var(--accent, var(--violet));
+    border-radius:14px;
+    padding:14px; margin-bottom:12px; cursor:pointer;
+    box-shadow:0 6px 16px rgba(0,0,0,.4);
     transition:transform .12s ease, box-shadow .15s ease;
   }
   .room-card:active{transform:scale(0.98);}
-  .room-emoji{font-size:24px; width:42px; height:42px; border-radius:12px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
-  .room-name{font-family:'Space Grotesk'; font-weight:700; font-size:14.5px; margin:0 0 2px;}
-  .room-desc{font-size:12px; color:var(--muted); margin:0;}
-  .room-count{font-size:11px; color:var(--lime); margin-top:4px; font-family:'Space Mono';}
+  .room-hot{position:absolute; top:10px; right:12px; font-size:10px; font-family:'Space Mono'; color:var(--yellow); background:rgba(255,206,69,.12); border:1px solid var(--yellow); border-radius:999px; padding:2px 8px;}
+  .room-emoji{font-size:22px; width:42px; height:42px; border-radius:12px; background:color-mix(in srgb, var(--accent, var(--violet)) 18%, var(--surface-2)); border:1.5px solid var(--accent, var(--violet)); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .room-num{font-family:'Press Start 2P', monospace; font-size:11px; color:var(--accent, var(--muted)); width:32px; text-align:center; flex-shrink:0;}
+  .room-name{font-family:'Space Grotesk'; font-weight:700; font-size:14.5px; margin:0 0 2px; color:var(--cream);}
+  .room-desc{font-size:12px; color:var(--muted); margin:0 0 6px;}
+  .room-tag{display:inline-block; font-size:10px; font-family:'Space Mono'; text-transform:uppercase; letter-spacing:.03em; color:var(--accent, var(--lime)); background:color-mix(in srgb, var(--accent, var(--lime)) 14%, transparent); border:1px solid var(--accent, var(--lime)); border-radius:999px; padding:2px 8px;}
+  .room-count{display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted); margin-top:6px; font-family:'Space Mono';}
+
+  /* signature glitch/scanline divider — the one recurring app-wide texture accent */
+  .scan-divider{
+    height:5px; margin:14px 0; border-radius:3px; overflow:hidden; position:relative;
+    background:repeating-linear-gradient(90deg, var(--coral) 0 6px, var(--lime) 6px 12px, var(--violet) 12px 18px, transparent 18px 22px);
+    background-size:200% 100%; animation:scanShift 3s linear infinite; opacity:.85;
+  }
+  @keyframes scanShift{from{background-position:0 0;} to{background-position:-200% 0;}}
+
+  /* pixel-style number/data accents used app-wide (counters, badge text) */
+  .pixel-num{font-family:'Press Start 2P', monospace; font-size:.8em; letter-spacing:0;}
 
   /* ---------- Chat ---------- */
   .chat-header{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
   .chat-scroll{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin-bottom:12px; max-height:52vh;}
   .msg{max-width:78%; padding:10px 14px; border-radius:16px; font-size:14px; line-height:1.4;}
   .msg .who{font-size:10px; color:var(--muted); margin-bottom:3px; font-family:'Space Mono';}
-  .msg.mine{align-self:flex-end; background:var(--violet); color:#160C29; border-bottom-right-radius:4px;}
+  .msg.mine{align-self:flex-end; background:var(--violet); color:#0A0A0C; border-bottom-right-radius:4px;}
   .msg.mine .who{color:#2c1b52;}
   .msg.other{align-self:flex-start; background:var(--surface-2); border:1px solid var(--stroke); border-bottom-left-radius:4px;}
   .chat-input-row{display:flex; gap:8px;}
   .chat-input-row input{flex:1;}
-  .send-btn{background:var(--lime); border:none; border-radius:14px; width:48px; font-size:18px; cursor:pointer; color:#160C29;}
+  .send-btn{background:var(--lime); border:none; border-radius:14px; width:48px; font-size:18px; cursor:pointer; color:#0A0A0C;}
   .empty-note{color:var(--muted); font-size:13px; text-align:center; margin-top:30px;}
 
   /* ---------- Journal ---------- */
@@ -262,7 +269,7 @@
 
   /* ---------- Profile ---------- */
   .profile-head{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
-  .profile-avatar{width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Unbounded'; font-weight:600; font-size:22px; color:#160C29; border:3px solid var(--stroke);}
+  .profile-avatar{width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Unbounded'; font-weight:600; font-size:22px; color:#0A0A0C; border:3px solid var(--stroke);}
   .badge-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px;}
   .badge{background:var(--surface-2); border:2px solid var(--stroke); border-radius:16px; padding:12px 4px; text-align:center; font-size:11px; color:var(--muted);}
   .badge .be{font-size:22px; display:block; margin-bottom:4px;}
@@ -282,7 +289,7 @@
   /* ---------- Toast ---------- */
   #toast{
     position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
-    background:var(--lime); color:#160C29; padding:10px 18px; border-radius:999px;
+    background:var(--lime); color:#0A0A0C; padding:10px 18px; border-radius:999px;
     font-family:'Unbounded'; font-weight:600; font-size:13px;
     opacity:0; transition:all .25s ease; z-index:50; pointer-events:none;
     max-width:80%; text-align:center;
@@ -302,6 +309,18 @@
     --bg:#1A0B2E; --bg-soft:#210F3A; --surface:#2B1250; --surface-2:#37166A;
     --stroke:#5B23A8; --violet:#FF3EA5; --violet-deep:#D6009B; --lime:#F9FF3D;
     --coral:#FF7A1A; --yellow:#FFD400; --cream:#FFF6FB; --muted:#C79BE8;
+  }
+  /* Bakchodi-only pixel-glitch texture — the one room that gets the loud, chunky, sticker energy */
+  .screen.t-bakchodi{
+    background-color:var(--bg);
+    background-image:
+      repeating-linear-gradient(135deg, rgba(249,255,61,.07) 0 9px, transparent 9px 18px),
+      repeating-linear-gradient(45deg, rgba(255,62,165,.06) 0 9px, transparent 9px 18px);
+  }
+  .bakchodi-sticker{
+    position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%;
+    background:#0A0A0C; border:2px solid var(--lime); display:flex; align-items:center; justify-content:center;
+    font-size:14px; transform:rotate(10deg); z-index:2;
   }
   .t-rose{
     --bg:#FBEEF3; --bg-soft:#F7E3EC; --surface:#FFFFFF; --surface-2:#FDF1F6;
@@ -343,10 +362,6 @@
     --stroke:#FFD3B8; --violet:#FF8A5B; --violet-deep:#F26A38; --lime:#5BC9C0;
     --coral:#FF6E9E; --yellow:#FFCE45; --cream:#3B2A20; --muted:#B08066;
   }
-
-  /* room-card gets a tinted left edge matching its theme, right in the list */
-  .room-card{border-left:5px solid var(--stroke); position:relative; overflow:hidden;}
-  .room-card::after{content:"";position:absolute; inset:0; background:var(--stroke); opacity:.06; pointer-events:none;}
 
   /* =========================================================
      ROOM ENTRY TRANSITION (full-screen mood splash)
@@ -420,6 +435,80 @@
   .intro-dots{display:flex; gap:6px; justify-content:center; margin:18px 0;}
   .intro-dots span{width:8px; height:8px; border-radius:50%; background:var(--stroke);}
   .intro-dots span.on{background:var(--lime); width:22px; border-radius:6px; transition:all .3s ease;}
+
+  /* ===== APP MODES — Dark / Light / iOS ===== */
+  body.mode-light{ --bg:#F6F5F2; --bg-soft:#EFEDE8; --surface:#FFFFFF; --surface-2:#F4F2EE; --stroke:#E1DED6; --cream:#1C1B1F; --muted:#7A7873; }
+  body.mode-light .btn{border-color:#1C1B1F;}
+  body.mode-light input, body.mode-light textarea, body.mode-light select{background:#fff; border-color:var(--stroke); color:#1C1B1F;}
+  body.mode-ios{ --radius:22px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif; }
+  body.mode-ios h1,body.mode-ios h2,body.mode-ios h3,body.mode-ios .display{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif; letter-spacing:0;}
+  body.mode-ios .brand{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-weight:800; font-size:20px;}
+  body.mode-ios .card, body.mode-ios .calm-card, body.mode-ios .quick-card, body.mode-ios .modal-card{border-radius:22px !important; border-width:1px !important;}
+  body.mode-ios .btn{border-radius:16px; border-width:0; box-shadow:0 1px 2px rgba(0,0,0,.15);}
+  body.mode-ios .navbar{backdrop-filter:blur(20px) saturate(180%); background:rgba(20,20,24,.72); border-top:1px solid rgba(255,255,255,.08);}
+  body.mode-ios.mode-light .navbar{background:rgba(255,255,255,.75); border-top:1px solid rgba(0,0,0,.06);}
+  body.mode-ios .avatar, body.mode-ios .server-icon{border-radius:30% !important;}
+  body.mode-ios input, body.mode-ios textarea{border-radius:14px;}
+
+  .mode-picker{display:flex; gap:10px; margin-top:10px;}
+  .mode-opt{flex:1; background:var(--surface-2); border:1.5px solid var(--stroke); border-radius:14px; padding:12px 6px; text-align:center; cursor:pointer; font-size:11px; font-family:'Space Mono'; text-transform:uppercase; letter-spacing:.04em; color:var(--muted);}
+  .mode-opt .moe{font-size:20px; display:block; margin-bottom:4px;}
+  .mode-opt.on{border-color:var(--lime); color:var(--lime); background:var(--surface);}
+
+  /* ===== DISCORD-STYLE SERVER RAIL ===== */
+  .app-shell{display:flex; flex:1; min-height:0;}
+  .server-rail{display:flex; flex-direction:column; align-items:center; gap:12px; padding:16px 8px; width:60px; flex-shrink:0; border-right:1px solid var(--stroke); background:var(--bg-soft);}
+  .server-icon{width:44px; height:44px; border-radius:50%; background:var(--surface-2); border:1.5px solid var(--stroke); display:flex; align-items:center; justify-content:center; font-size:19px; cursor:pointer; transition:border-radius .18s ease, transform .12s ease, border-color .18s ease;}
+  .server-icon:hover{border-radius:16px; transform:scale(1.05);}
+  .server-icon.on{border-radius:16px; border-color:var(--sc,var(--lime)); box-shadow:0 0 0 1px var(--sc,var(--lime));}
+  .server-sep{width:28px; height:1px; background:var(--stroke); margin:2px 0;}
+  .rail-main{flex:1; padding:20px 20px 100px; min-width:0;}
+
+  /* ===== PINTEREST / REDDIT / IG MIXER — Discover screen ===== */
+  .discover-tabs{display:flex; gap:8px; margin-bottom:14px;}
+  .discover-tabs .tab{flex:1; text-align:center;}
+  .pin-grid{column-count:2; column-gap:10px;}
+  .pin-card{break-inside:avoid; margin-bottom:10px; border-radius:16px; overflow:hidden; border:1.5px solid var(--stroke); background:var(--surface); cursor:pointer; position:relative;}
+  .pin-cover{padding:22px 12px; display:flex; align-items:center; justify-content:center; font-size:30px; text-align:center; color:#0A0A0C;}
+  .pin-body{padding:10px 12px;}
+  .pin-body h4{margin:0 0 4px; font-size:12.5px; font-family:'Space Grotesk'; font-weight:700; line-height:1.3;}
+  .pin-body .pin-meta{font-size:10.5px; color:var(--muted); font-family:'Space Mono';}
+  .pin-save{position:absolute; margin:8px; background:#0A0A0C; color:#fff; border-radius:999px; padding:4px 10px; font-size:10px; font-family:'Space Mono';}
+
+  .feed-post{background:var(--surface); border:1.5px solid var(--stroke); border-radius:16px; padding:14px; margin-bottom:12px; display:flex; gap:10px;}
+  .vote-col{display:flex; flex-direction:column; align-items:center; gap:2px; flex-shrink:0;}
+  .vote-btn{cursor:pointer; font-size:15px; color:var(--muted); user-select:none; padding:2px;}
+  .vote-btn.up.on{color:var(--lime);}
+  .vote-btn.down.on{color:var(--coral);}
+  .vote-count{font-family:'Space Mono'; font-size:12px; font-weight:700;}
+  .feed-body h4{margin:0 0 4px; font-size:13.5px;}
+  .feed-body p{margin:0 0 8px; font-size:12.5px; color:var(--muted); line-height:1.45;}
+  .feed-meta{display:flex; gap:12px; font-size:11px; color:var(--muted); font-family:'Space Mono';}
+
+  .reel-strip{display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; margin-bottom:4px;}
+  .reel-card{flex-shrink:0; width:120px; height:190px; border-radius:16px; display:flex; flex-direction:column; justify-content:flex-end; padding:10px; color:#fff; font-size:11px; font-weight:700; position:relative; cursor:pointer;}
+  .reel-play{position:absolute; top:10px; right:10px; font-size:14px;}
+  .reel-tag{background:rgba(0,0,0,.35); border-radius:8px; padding:6px; backdrop-filter:blur(2px);}
+
+  /* ===== SHOP / MERCH — notsick. tee ===== */
+  .shop-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .shop-card{background:var(--surface); border:1.5px solid var(--stroke); border-radius:18px; padding:12px; text-align:center; cursor:pointer;}
+  .shop-card .price{font-family:'Space Mono'; color:var(--lime); font-size:12px; margin-top:4px;}
+  .tee-svg{width:100%; height:auto;}
+  .cart-badge{position:relative;}
+  .cart-badge .cbn{position:absolute; top:-6px; right:-8px; background:var(--coral); color:#0A0A0C; font-size:10px; font-family:'Space Mono'; font-weight:700; border-radius:999px; padding:1px 6px;}
+
+  /* ===== CALL OVERLAY — voice / video ===== */
+  .call-btn{background:var(--surface-2); border:1.5px solid var(--stroke); border-radius:12px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:15px; margin-left:6px;}
+  #call-overlay{position:fixed; inset:0; z-index:92; display:none; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(160deg,#1A0B2E,#0A0A0C); color:#fff;}
+  #call-overlay.show{display:flex; animation:fadeSlide .3s ease;}
+  .call-avatar{width:100px; height:100px; border-radius:50%; background:radial-gradient(circle, rgba(255,61,138,.5), rgba(155,107,255,.2)); display:flex; align-items:center; justify-content:center; font-size:40px; animation:livePulse 1.6s infinite;}
+  .call-status{font-family:'Unbounded'; margin-top:16px; font-size:15px;}
+  .call-sub{color:#B9AEB8; font-size:12px; margin-top:4px; font-family:'Space Mono';}
+  .call-actions{display:flex; gap:18px; margin-top:36px;}
+  .call-actions .ca-btn{width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer; border:none;}
+  .ca-mute{background:#2B1250; color:#fff;}
+  .ca-end{background:#FF3D4E; color:#fff;}
 </style>
 </head>
 <body>
@@ -467,12 +556,12 @@
   <div class="screen" id="screen-login">
     <div class="blob-wrap" style="position:relative;">
       <svg class="blob" viewBox="0 0 200 200">
-        <path fill="#9B6BFF" d="M100,24 C146,20 178,56 180,98 C182,142 150,178 100,180 C50,178 20,142 22,98 C24,56 54,28 100,24 Z"/>
-        <circle cx="72" cy="94" r="8" fill="#160C29"/>
-        <circle cx="128" cy="94" r="8" fill="#160C29"/>
-        <path d="M75,120 Q100,142 125,120" stroke="#160C29" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <circle cx="55" cy="106" r="9" fill="#FF6E9E" opacity="0.55"/>
-        <circle cx="145" cy="106" r="9" fill="#FF6E9E" opacity="0.55"/>
+        <path fill="#FF3D8A" d="M100,24 C146,20 178,56 180,98 C182,142 150,178 100,180 C50,178 20,142 22,98 C24,56 54,28 100,24 Z"/>
+        <circle cx="72" cy="94" r="8" fill="#0A0A0C"/>
+        <circle cx="128" cy="94" r="8" fill="#0A0A0C"/>
+        <path d="M75,120 Q100,142 125,120" stroke="#0A0A0C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="55" cy="106" r="9" fill="#3DD6FF" opacity="0.55"/>
+        <circle cx="145" cy="106" r="9" fill="#3DD6FF" opacity="0.55"/>
       </svg>
     </div>
     <h1 class="brand">notsick<span class="dot">.</span></h1>
@@ -483,7 +572,8 @@
       <input id="login-name" type="text" placeholder="e.g. MysticSoul, quietstorm23" maxlength="20">
       <button class="btn btn-accent" onclick="handleLogin()">let's gooo 🔓</button>
     </div>
-    <p class="sub" style="margin-top:16px;">no last name, no LinkedIn energy, no fake smiley 🙂 required.</p>
+    <div class="scan-divider"></div>
+    <p class="sub" style="margin-top:2px;">no last name, no LinkedIn energy, no fake smiley 🙂 required.</p>
   </div>
 
   <!-- ONBOARDING -->
@@ -533,14 +623,21 @@
       <div class="quick-card qc-1" onclick="openRoomHub('rant')">
         <div class="qe">💬</div><div class="qt">Rant Rooms</div>
       </div>
-      <div class="quick-card qc-2" onclick="openRoomHub('bakchodi')">
+      <div class="quick-card qc-2" onclick="openRoomHub('bakchodi')" style="position:relative;">
         <div class="qe">🎭</div><div class="qt">Bakchodi Sessions</div>
+        <span class="bakchodi-sticker">⭐</span>
       </div>
       <div class="quick-card qc-3" onclick="showScreen('journal')">
         <div class="qe">📓</div><div class="qt">Journal</div>
       </div>
       <div class="quick-card qc-4" onclick="showScreen('profile')">
         <div class="qe">🌙</div><div class="qt">My Profile</div>
+      </div>
+      <div class="quick-card qc-1" style="background:var(--coral);" onclick="showScreen('discover')">
+        <div class="qe">📌</div><div class="qt">Discover</div>
+      </div>
+      <div class="quick-card qc-2" style="background:#fff;" onclick="showScreen('shop')">
+        <div class="qe">👕</div><div class="qt" style="color:#0A0A0C;">notsick. Shop</div>
       </div>
     </div>
 
@@ -551,18 +648,49 @@
     </div>
   </div>
 
-  <!-- ROOM HUB -->
-  <div class="screen" id="screen-roomhub">
+  <!-- ROOM HUB (Discord-style: server rail + room list) -->
+  <div class="screen" id="screen-roomhub" style="padding:0;">
+    <div class="app-shell">
+      <div class="server-rail" id="server-rail"></div>
+      <div class="rail-main">
+        <div class="chat-header">
+          <div class="back-btn" onclick="showScreen('home')">←</div>
+          <h2 id="roomhub-title" style="margin:0; flex:1;">Rooms</h2>
+          <div class="back-btn" style="border-color:var(--lime); color:var(--lime);" onclick="toast('room requests coming soon 👀')">+</div>
+        </div>
+        <div class="tabs">
+          <div class="tab" id="tab-rant" onclick="switchRoomTab('rant')">Rant Rooms</div>
+          <div class="tab" id="tab-bakchodi" onclick="switchRoomTab('bakchodi')">Bakchodi</div>
+        </div>
+        <div class="search-row"><span class="si">🔍</span><input id="room-search" type="text" placeholder="Search rooms..." oninput="renderRoomList()"></div>
+        <div id="room-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCOVER — Pinterest boards + Reddit-style upvote feed + IG-style reels -->
+  <div class="screen" id="screen-discover">
     <div class="chat-header">
       <div class="back-btn" onclick="showScreen('home')">←</div>
-      <h2 id="roomhub-title" style="margin:0;">Rooms</h2>
+      <h2 style="margin:0;">Discover</h2>
     </div>
-    <div class="tabs">
-      <div class="tab" id="tab-rant" onclick="switchRoomTab('rant')">Rant Rooms</div>
-      <div class="tab" id="tab-bakchodi" onclick="switchRoomTab('bakchodi')">Bakchodi</div>
+    <div class="discover-tabs">
+      <div class="tab" id="dtab-boards" onclick="switchDiscoverTab('boards')">📌 Boards</div>
+      <div class="tab" id="dtab-feed" onclick="switchDiscoverTab('feed')">🔥 Feed</div>
+      <div class="tab" id="dtab-reels" onclick="switchDiscoverTab('reels')">🎬 Reels</div>
     </div>
-    <div class="search-row"><span class="si">🔍</span><input id="room-search" type="text" placeholder="Search rooms..." oninput="renderRoomList()"></div>
-    <div id="room-list"></div>
+    <div id="discover-body"></div>
+  </div>
+
+  <!-- SHOP — notsick. merch -->
+  <div class="screen" id="screen-shop">
+    <div class="chat-header">
+      <div class="back-btn" onclick="showScreen('home')">←</div>
+      <h2 style="margin:0; flex:1;">notsick. shop</h2>
+      <div class="cart-badge">🛒<span class="cbn" id="cart-count">0</span></div>
+    </div>
+    <p class="sub" style="margin-top:0;">merch that says the quiet part loud. redeem with comfort points or ₹.</p>
+    <div class="shop-grid" id="shop-grid"></div>
   </div>
 
   <!-- CALM CORNER -->
@@ -581,10 +709,12 @@
   <div class="screen" id="screen-chat">
     <div class="chat-header">
       <div class="back-btn" onclick="leaveChat()">←</div>
-      <div>
+      <div style="flex:1;">
         <h2 id="chat-title" style="margin:0; font-size:17px;">Room</h2>
         <div class="sub" id="chat-count" style="margin:0;">-- in room</div>
       </div>
+      <div class="call-btn" onclick="startCall('voice')">📞</div>
+      <div class="call-btn" onclick="startCall('video')">🎥</div>
     </div>
     <div class="live-row"><span class="live-dot"></span><span id="live-count-text">-- vibing here now</span></div>
     <div class="chat-scroll" id="chat-scroll"></div>
@@ -630,15 +760,36 @@
       <h3>Badges</h3>
       <div class="badge-grid" id="badge-grid"></div>
     </div>
+    <div class="card">
+      <h3>App mode</h3>
+      <p>Switch the look, anytime.</p>
+      <div class="mode-picker" id="mode-picker">
+        <div class="mode-opt" data-m="dark" onclick="setAppMode('dark')"><span class="moe">🌑</span>Dark</div>
+        <div class="mode-opt" data-m="light" onclick="setAppMode('light')"><span class="moe">☀️</span>Light</div>
+        <div class="mode-opt" data-m="ios" onclick="setAppMode('ios')"><span class="moe">🍎</span>iOS</div>
+      </div>
+    </div>
     <button class="btn btn-ghost" onclick="logout()">Log out</button>
   </div>
 
 </div>
 
+<!-- CALL OVERLAY -->
+<div id="call-overlay">
+  <div class="call-avatar" id="call-avatar">💬</div>
+  <div class="call-status" id="call-status">Ringing room...</div>
+  <div class="call-sub" id="call-sub">voice call · prototype</div>
+  <div class="call-actions">
+    <button class="ca-btn ca-mute" onclick="toast('muted (prototype)')">🔇</button>
+    <button class="ca-btn ca-end" onclick="endCall()">📵</button>
+  </div>
+</div>
+
 <div class="navbar" id="navbar" style="display:none;">
   <button class="navbtn" data-s="home" onclick="showScreen('home')"><span class="ne">🏠</span>Home</button>
   <button class="navbtn" data-s="roomhub" onclick="openRoomHub('rant')"><span class="ne">💬</span>Rooms</button>
-  <button class="navbtn" data-s="journal" onclick="showScreen('journal')"><span class="ne">📓</span>Journal</button>
+  <button class="navbtn" data-s="discover" onclick="showScreen('discover')"><span class="ne">📌</span>Discover</button>
+  <button class="navbtn" data-s="shop" onclick="showScreen('shop')"><span class="ne">👕</span>Shop</button>
   <button class="navbtn" data-s="profile" onclick="showScreen('profile')"><span class="ne">🙂</span>Profile</button>
 </div>
 
@@ -660,7 +811,7 @@
 /* ================= DATA ================= */
 const VIBES = [
   {k:'happy', e:'😄', l:'Happy', c:'#FFD400'}, {k:'meh', e:'😐', l:'Meh', c:'#B9AEB8'}, {k:'sad', e:'😢', l:'Sad', c:'#7CC3FF'},
-  {k:'anxious', e:'😰', l:'Anxious', c:'#9B6BFF'}, {k:'angry', e:'😡', l:'Angry', c:'#FF6E9E'}, {k:'overwhelmed', e:'🥴', l:'A lot', c:'#D6FF4A'}
+  {k:'anxious', e:'😰', l:'Anxious', c:'#FF3D8A'}, {k:'angry', e:'😡', l:'Angry', c:'#3DD6FF'}, {k:'overwhelmed', e:'🥴', l:'A lot', c:'#D4FF3D'}
 ];
 const MOOD_RESPONSES = {
   happy:"okay hi sunshine ☀️ hope it lasts", meh:"meh is valid. no notes needed",
@@ -687,7 +838,7 @@ const BAKCHODI_ROOMS = [
   {id:'emotional-gaming', name:'Emotional Gaming', e:'🎮', d:'Rage-quit together, then vibe.'},
   {id:'introvert-hangout', name:'Introvert Hangout', e:'🐚', d:'Low effort, high comfort.'}
 ];
-const AVATAR_COLORS = ['#9B6BFF','#FF6E9E','#FFCE45','#D6FF4A','#6EE7B7','#7CC3FF'];
+const AVATAR_COLORS = ['#FF3D8A','#3DD6FF','#FFCE45','#D4FF3D','#6EE7B7','#B24BFF'];
 
 /* Every room gets its own interface personality */
 const ROOM_THEME = {
@@ -699,6 +850,21 @@ const ROOM_THEME = {
 };
 const ROOM_EMOJI = {'heartbreak':'💔','toxic-workplace':'🏢','parents':'🏠','burnout':'🔥','loneliness':'🌧️','overthinking':'🌀','period-rage':'🩸','quarter-life':'🎢',
   'meme-sessions':'😂','dark-humor':'💀','3am-nonsense':'🌙','comforting-strangers':'🫂','emotional-gaming':'🎮','introvert-hangout':'🐚'};
+/* accent-only colors for the room list — keeps the list dark + punchy; full mood theme only kicks in once you actually open the room */
+const ROOM_ACCENT = {
+  'heartbreak':'#FF6E9E', 'toxic-workplace':'#FF5A4E', 'parents':'#FFA84A',
+  'burnout':'#8FD98C', 'loneliness':'#6C8CFF', 'overthinking':'#B76BFF',
+  'period-rage':'#FF4D6D', 'quarter-life':'#FFC24A',
+  'meme-sessions':'#FF3EA5', 'dark-humor':'#D4FF3D', '3am-nonsense':'#3DD6FF',
+  'comforting-strangers':'#FF9ED6', 'emotional-gaming':'#B24BFF', 'introvert-hangout':'#5BE0C7'
+};
+const ROOM_VIBE = {
+  'heartbreak':'soft ache', 'toxic-workplace':'simmering', 'parents':'unheard',
+  'burnout':'running on empty', 'loneliness':'quiet static', 'overthinking':'spiraling',
+  'period-rage':'rage + cramps', 'quarter-life':'chaotic 20s',
+  'meme-sessions':'unfiltered chaos', 'dark-humor':'too soon? never', '3am-nonsense':'wide awake',
+  'comforting-strangers':'kind strangers', 'emotional-gaming':'rage-quit energy', 'introvert-hangout':'low effort'
+};
 const GHOST_NAMES = ['quietstorm','mysticsoul','tiredtoday','justvibing','nightowl22','soft_chaos','overthinker9','lowkeysad','randomhuman','moonlit_mess'];
 const GHOST_LINES = [
   "same energy honestly", "sending you strength 💜", "this room gets it fr",
@@ -718,6 +884,40 @@ let obTags = [];
 let currentRoomTab = 'rant';
 let currentRoomId = null;
 let chatPollTimer = null;
+
+/* ================= WEBVIEW STORAGE SHIM =================
+   If window.storage isn't injected by the host (i.e. this is running in a
+   plain webview, not a Claude artifact), fall back to localStorage so the
+   app works fully standalone. Same get/set/delete/list contract. */
+if(!window.storage){
+  window.storage = {
+    async get(key, shared){
+      const k = (shared?'shared:':'')+key;
+      const v = localStorage.getItem(k);
+      if(v===null) throw new Error('not found');
+      return {key, value:v, shared:!!shared};
+    },
+    async set(key, value, shared){
+      const k = (shared?'shared:':'')+key;
+      localStorage.setItem(k, value);
+      return {key, value, shared:!!shared};
+    },
+    async delete(key, shared){
+      const k = (shared?'shared:':'')+key;
+      localStorage.removeItem(k);
+      return {key, deleted:true, shared:!!shared};
+    },
+    async list(prefix, shared){
+      const p = (shared?'shared:':'')+(prefix||'');
+      const keys = [];
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(k && k.startsWith(p)) keys.push(shared? k.replace('shared:',''):k);
+      }
+      return {keys, prefix, shared:!!shared};
+    }
+  };
+}
 
 /* ================= STORAGE HELPERS ================= */
 async function getStore(key, shared=false){
@@ -806,12 +1006,164 @@ function showScreen(name){
   if(name !== 'chat' && chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer=null; }
   if(name === 'journal') renderJournal();
   if(name === 'profile') renderProfile();
+  if(name === 'discover') renderDiscover();
+  if(name === 'shop') renderShop();
+  if(name === 'roomhub') buildServerRail();
 }
 function colorFor(name){
   let h=0; for(let i=0;i<name.length;i++) h = name.charCodeAt(i) + ((h<<5)-h);
   return AVATAR_COLORS[Math.abs(h)%AVATAR_COLORS.length];
 }
 function initials(name){ return (name||'?').trim().slice(0,2).toUpperCase(); }
+
+/* ================= APP MODE (Dark / Light / iOS) ================= */
+let appMode = 'dark';
+async function setAppMode(m){
+  appMode = m;
+  document.body.classList.remove('mode-light','mode-ios');
+  if(m==='light') document.body.classList.add('mode-light');
+  if(m==='ios') document.body.classList.add('mode-ios');
+  document.querySelectorAll('.mode-opt').forEach(o=>o.classList.toggle('on', o.dataset.m===m));
+  await setStore('app-mode:'+(currentUser||'guest'), m);
+  toast(m==='ios' ? 'iOS mode 🍎 (testing)' : m==='light' ? 'light mode ☀️' : 'dark mode 🌑');
+}
+async function loadAppMode(){
+  const m = await getStore('app-mode:'+(currentUser||'guest'));
+  setAppMode(m || 'dark');
+}
+
+/* ================= DISCORD-STYLE SERVER RAIL ================= */
+const SERVERS = [
+  {id:'rant', e:'💬', label:'Rant Rooms', c:'#FF6E9E', act:()=>switchRoomTab('rant')},
+  {id:'bakchodi', e:'🎭', label:'Bakchodi', c:'#3DD6FF', act:()=>switchRoomTab('bakchodi')},
+  {id:'love', e:'💗', label:'Love & Heartbreak', c:'#FF3D8A', act:()=>{switchRoomTab('rant'); toast('opening pink-themed love rooms 💗');}},
+  {id:'sep', sep:true},
+  {id:'discover', e:'📌', label:'Discover', c:'#FFCE45', act:()=>showScreen('discover')},
+  {id:'shop', e:'👕', label:'Shop', c:'#D4FF3D', act:()=>showScreen('shop')}
+];
+function buildServerRail(){
+  const rail = document.getElementById('server-rail');
+  rail.innerHTML = SERVERS.map(s=>{
+    if(s.sep) return `<div class="server-sep"></div>`;
+    const on = (s.id===currentRoomTab);
+    return `<div class="server-icon ${on?'on':''}" style="--sc:${s.c}" title="${s.label}" onclick='(${s.act.toString()})()'>${s.e}</div>`;
+  }).join('');
+}
+
+/* ================= DISCOVER (Pinterest boards / Reddit feed / IG reels) ================= */
+let discoverTab = 'boards';
+const PIN_BOARDS = [
+  {e:'💔', title:'things I never sent', meta:'2.3k saves', bg:'#FF6E9E'},
+  {e:'🌙', title:'3am thoughts moodboard', meta:'890 saves', bg:'#6C8CFF'},
+  {e:'🫧', title:'soft healing corner', meta:'4.1k saves', bg:'#9B7BD9'},
+  {e:'🔥', title:'unhinged bakchodi memes', meta:'1.5k saves', bg:'#FF3EA5'},
+  {e:'🏢', title:'toxic boss diaries', meta:'670 saves', bg:'#E4572E'},
+  {e:'🌧️', title:'quiet lonely nights', meta:'2.9k saves', bg:'#6C8CFF'},
+  {e:'🎢', title:'quarter-life chaos', meta:'1.1k saves', bg:'#FFC24A'},
+  {e:'🐚', title:'introvert core aesthetic', meta:'3.4k saves', bg:'#5BE0C7'}
+];
+const REDDIT_FEED = [
+  {t:'update: finally left the toxic job 🏢', b:'took me 8 months to gather courage but I did it today.', u:1204, room:'r/toxicworkplace'},
+  {t:'am I overreacting or nah?', b:'my parents read my diary again and I genuinely don\'t know what to feel.', u:389, room:'r/parentsdontget it'},
+  {t:'unpopular opinion: crying in the office bathroom is self care', b:'fight me in the comments.', u:2043, room:'r/burnout'},
+  {t:'he texted "wyd" after 6 months', b:'the audacity. the disrespect. the — anyway I replied.', u:5602, room:'r/heartbreakclub'},
+  {t:'3am and my brain decided to replay 2019', b:'why does overthinking always pick the worst hours', b2:true, u:842, room:'r/overthinkingadda'}
+];
+const REEL_CARDS = [
+  {bg:'linear-gradient(160deg,#FF3D8A,#7C1D4A)', tag:'"pov: your ex texts back"', e:'🎬'},
+  {bg:'linear-gradient(160deg,#3DD6FF,#1B4A63)', tag:'unhinged bakchodi POV', e:'😂'},
+  {bg:'linear-gradient(160deg,#9B7BD9,#3E2F63)', tag:'60s calm-down routine', e:'🫧'},
+  {bg:'linear-gradient(160deg,#FFCE45,#7A5A17)', tag:'toxic boss impressions', e:'🏢'},
+  {bg:'linear-gradient(160deg,#D4FF3D,#4C5A17)', tag:'3am confessions', e:'🌙'}
+];
+function switchDiscoverTab(t){
+  discoverTab = t;
+  document.querySelectorAll('.discover-tabs .tab').forEach(el=>el.classList.remove('on'));
+  document.getElementById('dtab-'+t).classList.add('on');
+  renderDiscover();
+}
+function renderDiscover(){
+  document.querySelectorAll('.discover-tabs .tab').forEach(el=>el.classList.toggle('on', el.id==='dtab-'+discoverTab));
+  const body = document.getElementById('discover-body');
+  if(discoverTab==='boards'){
+    body.innerHTML = `<div class="pin-grid">${PIN_BOARDS.map(p=>`
+      <div class="pin-card" onclick="toast('saved to your board 📌')">
+        <div class="pin-cover" style="background:${p.bg};">${p.e}</div>
+        <div class="pin-body"><h4>${p.title}</h4><div class="pin-meta">📌 ${p.meta}</div></div>
+      </div>`).join('')}</div>`;
+  } else if(discoverTab==='feed'){
+    body.innerHTML = REDDIT_FEED.map((f,i)=>`
+      <div class="feed-post">
+        <div class="vote-col">
+          <div class="vote-btn up" id="up-${i}" onclick="voteFeed(${i},'up')">▲</div>
+          <div class="vote-count" id="vc-${i}">${f.u}</div>
+          <div class="vote-btn down" id="down-${i}" onclick="voteFeed(${i},'down')">▼</div>
+        </div>
+        <div class="feed-body">
+          <h4>${f.t}</h4>
+          <p>${f.b}</p>
+          <div class="feed-meta"><span>${f.room}</span><span>💬 reply</span><span>🔗 share</span></div>
+        </div>
+      </div>`).join('');
+  } else {
+    body.innerHTML = `<div class="reel-strip">${REEL_CARDS.map(r=>`
+      <div class="reel-card" style="background:${r.bg};" onclick="toast('playing reel (prototype) ▶️')">
+        <span class="reel-play">▶️</span>
+        <div class="reel-tag">${r.e} ${r.tag}</div>
+      </div>`).join('')}</div>
+      <p class="sub" style="text-align:center; margin-top:14px;">swipe for more · new reels drop daily</p>`;
+  }
+}
+function voteFeed(i, dir){
+  const up = document.getElementById('up-'+i), down = document.getElementById('down-'+i), vc = document.getElementById('vc-'+i);
+  let n = parseInt(vc.textContent.replace(/,/g,''));
+  if(dir==='up'){ up.classList.toggle('on'); down.classList.remove('on'); n += up.classList.contains('on')?1:-1; }
+  else { down.classList.toggle('on'); up.classList.remove('on'); n += down.classList.contains('on')?-1:1; }
+  vc.textContent = n;
+}
+
+/* ================= SHOP — notsick. merch ================= */
+let cartCount = 0;
+const TEE_SVG = `<svg class="tee-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <path d="M35,10 L50,10 Q60,20 70,10 L85,10 L105,28 L92,42 L84,36 L84,110 L36,110 L36,36 L28,42 L15,28 Z" fill="{{COLOR}}" stroke="#0A0A0C" stroke-width="3"/>
+  <text x="60" y="66" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="700" font-size="13" fill="{{TXT}}">notsick.</text>
+</svg>`;
+const SHOP_ITEMS = [
+  {id:'tee-black', name:'notsick. tee — black', price:'899', pts:'1200 pts', color:'#141416', txt:'#D4FF3D'},
+  {id:'tee-lime', name:'notsick. tee — lime', price:'899', pts:'1200 pts', color:'#D4FF3D', txt:'#0A0A0C'},
+  {id:'tee-pink', name:'notsick. tee — pink', price:'899', pts:'1200 pts', color:'#FF3D8A', txt:'#0A0A0C'},
+  {id:'hoodie', name:'notsick. hoodie', price:'1799', pts:'2400 pts', color:'#2B1250', txt:'#F9FF3D'}
+];
+function renderShop(){
+  document.getElementById('cart-count').textContent = cartCount;
+  document.getElementById('shop-grid').innerHTML = SHOP_ITEMS.map(it=>`
+    <div class="shop-card" onclick="addToCart('${it.id}')">
+      ${TEE_SVG.replace('{{COLOR}}', it.color).replace('{{TXT}}', it.txt)}
+      <div style="font-size:12px; font-weight:700; margin-top:6px;">${it.name}</div>
+      <div class="price">₹${it.price} · or ${it.pts}</div>
+    </div>`).join('');
+}
+function addToCart(id){
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  toast('added to cart 🛒 (prototype checkout)');
+}
+
+/* ================= VOICE / VIDEO CALL (prototype) ================= */
+function startCall(kind){
+  const overlay = document.getElementById('call-overlay');
+  const roomName = document.getElementById('chat-title')?.textContent || 'this room';
+  document.getElementById('call-avatar').textContent = kind==='video' ? '🎥' : '📞';
+  document.getElementById('call-status').textContent = `Ringing ${roomName}...`;
+  document.getElementById('call-sub').textContent = (kind==='video'?'video call':'voice call') + ' · prototype';
+  overlay.classList.add('show');
+  clearTimeout(overlay._t);
+  overlay._t = setTimeout(()=>{ document.getElementById('call-status').textContent = 'Connected'; }, 1400);
+}
+function endCall(){
+  document.getElementById('call-overlay').classList.remove('show');
+  toast('call ended');
+}
 
 /* ================= LOGIN ================= */
 async function handleLogin(){
@@ -955,6 +1307,7 @@ function switchRoomTab(tab){
   document.getElementById('tab-rant').classList.toggle('on', tab==='rant');
   document.getElementById('tab-bakchodi').classList.toggle('on', tab==='bakchodi');
   document.getElementById('roomhub-title').textContent = tab==='rant' ? 'Rant Rooms' : 'Bakchodi Sessions';
+  document.getElementById('screen-roomhub').classList.toggle('t-bakchodi', tab==='bakchodi');
   renderRoomList();
 }
 async function renderRoomList(){
@@ -966,18 +1319,22 @@ async function renderRoomList(){
     list.innerHTML = '<div class="empty-note">No rooms match that search 🔍</div>';
     return;
   }
-  list.innerHTML = rooms.map(r=>`<div class="room-card ${ROOM_THEME[r.id]||''}" onclick="openRoom('${r.id}','${r.name.replace(/'/g,"\\'")}')">
+  list.innerHTML = rooms.map((r,i)=>`<div class="room-card" style="--accent:${ROOM_ACCENT[r.id]||'#FF3D8A'}" onclick="openRoom('${r.id}','${r.name.replace(/'/g,"\\'")}')">
+      ${i===0 ? '<span class="room-hot">🔥 hot</span>' : ''}
+      <div class="room-num">${String(i+1).padStart(2,'0')}</div>
       <div class="room-emoji">${r.e}</div>
-      <div style="flex:1;">
+      <div style="flex:1; min-width:0;">
         <p class="room-name">${r.name}</p>
         <p class="room-desc">${r.d}</p>
-        <p class="room-count" id="count-${r.id}">loading...</p>
+        <span class="room-tag">${ROOM_VIBE[r.id]||'vibing'}</span>
+        <p class="room-count"><span class="live-dot" style="background:var(--accent); box-shadow:none;"></span><span id="count-${r.id}">loading...</span></p>
       </div>
     </div>`).join('');
   for(const r of rooms){
     const msgs = (await getStore('chat:'+r.id, true)) || [];
     const el = document.getElementById('count-'+r.id);
-    if(el) el.textContent = msgs.length + ' messages · join the vibe';
+    const vibing = roomSeedNumber(r.id) + Math.floor(Math.random()*3);
+    if(el) el.textContent = vibing + ' vibing · ' + msgs.length + ' messages';
   }
 }
 
@@ -1218,13 +1575,6 @@ function stopBreathing(){
 }
 
 document.getElementById('login-name').addEventListener('keydown', e=>{ if(e.key==='Enter') handleLogin(); });
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed:', err));
-    });
-  }
 </script>
 </body>
 </html>
