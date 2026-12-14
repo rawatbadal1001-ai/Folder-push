@@ -509,6 +509,124 @@
   .call-actions .ca-btn{width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer; border:none;}
   .ca-mute{background:#2B1250; color:#fff;}
   .ca-end{background:#FF3D4E; color:#fff;}
+
+  /* =========================================================
+     v2 — AUTH / OTP GATE, CART, REELS VIEWER, MODAL FORMS
+     ========================================================= */
+  /* fix: themed screens inherited the dark-mode text colour from <body> */
+  .screen{color:var(--cream);}
+
+  #screen-auth{justify-content:flex-start; padding-top:24px;}
+  .auth-top{display:flex; flex-direction:column; align-items:center; margin-bottom:4px;}
+  .auth-top .blob{width:78px; height:78px;}
+  .auth-top .brand{margin-top:6px;}
+  .auth-step{display:none; flex-direction:column;}
+  .auth-step.on{display:flex; animation:fadeSlide .35s ease;}
+  .auth-title{font-size:21px; margin:12px 0 6px; line-height:1.25; text-align:center;}
+  .auth-step .sub{text-align:center; margin-bottom:16px;}
+  .login-card .field{margin-bottom:4px;}
+  .login-card .field input, .login-card .field select{margin:8px 0 0;}
+  .field-err{min-height:18px; color:#FF6B7A; font-size:12px; margin:6px 0 6px; font-family:'Space Mono'; line-height:1.3;}
+  .phone-row{display:flex; gap:8px; margin-top:8px;}
+  .phone-row select{width:112px; flex-shrink:0; padding:14px 6px; margin:0 !important;}
+  .phone-row input{flex:1; margin:0 !important; min-width:0;}
+  .login-card label.consent{display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:var(--muted); text-transform:none; letter-spacing:0; font-family:'Space Grotesk'; margin:2px 0 0; cursor:pointer; line-height:1.4;}
+  .consent input{width:20px; height:20px; margin:1px 0 0 !important; accent-color:#D4FF3D; flex-shrink:0; padding:0;}
+  .consent a{color:var(--lime); text-decoration:underline;}
+  .otp-group{background:var(--surface); border:1.5px solid var(--stroke); border-radius:16px; padding:14px; margin-bottom:12px;}
+  .otp-label{font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .otp-label b{color:var(--cream); font-family:'Space Mono'; font-weight:700; font-size:12px;}
+  .otp-ok{color:#6EE7B7; font-weight:700; font-size:12px; font-family:'Space Mono';}
+  .otp-boxes{display:flex; gap:8px; justify-content:space-between; margin:12px 0 4px;}
+  .otp-boxes input{flex:1; min-width:0; max-width:48px; height:52px; padding:0; text-align:center; font-family:'Space Mono'; font-size:20px; font-weight:700; border-radius:12px;}
+  .otp-boxes.ok input{border-color:#6EE7B7; color:#6EE7B7; background:rgba(110,231,183,.08);}
+  .otp-boxes.bad input{border-color:#FF6B7A; animation:otpShake .3s;}
+  @keyframes otpShake{0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);}}
+  .linkbtn{background:none; border:none; color:var(--lime); font-family:'Space Grotesk'; font-size:13px; cursor:pointer; padding:10px; text-decoration:underline;}
+  .linkbtn:disabled{color:var(--muted); cursor:default; text-decoration:none;}
+  .auth-center{display:flex; justify-content:center;}
+
+  /* demo notification tray (only visible while no real SMS/email backend is connected) */
+  #demo-tray{position:fixed; top:10px; left:50%; transform:translateX(-50%); width:calc(100% - 24px); max-width:436px; z-index:120; display:flex; flex-direction:column; gap:8px; pointer-events:none;}
+  #demo-tray{top:8px; gap:6px;}
+  .demo-notif{pointer-events:auto; background:#fff; color:#111; border-radius:14px; padding:6px 10px; box-shadow:0 6px 20px rgba(0,0,0,.45); display:flex; gap:10px; align-items:center; animation:notifIn .35s cubic-bezier(.34,1.56,.64,1);}
+  .demo-notif .dn-ic{font-size:18px;}
+  .demo-notif .dn-b{flex:1; font-size:10.5px; line-height:1.25; min-width:0;}
+  .demo-notif .dn-b b{font-size:10.5px; margin-right:6px;}
+  .demo-notif .dn-b > div{display:inline;}
+  .demo-notif .dn-code{font-family:'Space Mono'; font-weight:700; font-size:17px; letter-spacing:.18em; display:block;}
+  .demo-notif .dn-tag{font-size:8.5px; color:#B3261E; font-family:'Space Mono'; text-transform:uppercase; letter-spacing:.03em; display:inline; margin-left:6px;}
+  .demo-notif button{border:none; background:none; font-size:15px; cursor:pointer; color:#666; padding:4px;}
+  @keyframes notifIn{from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:none;}}
+
+  /* modal forms */
+  .modal-card{max-height:86vh; overflow-y:auto;}
+  .modal-card input, .modal-card textarea, .modal-card select{margin-bottom:10px; text-align:left;}
+  .modal-card .btn{margin-top:6px;}
+  .modal-card .chip-grid{margin:8px 0 14px; justify-content:center;}
+  .modal-scroll{max-height:42vh; overflow-y:auto; text-align:left; margin-bottom:10px;}
+  .modal-card .mode-picker{margin:4px 0 14px;}
+  .modal-note{font-size:11.5px; color:var(--muted); margin:0 0 12px; line-height:1.45;}
+  .err-line{min-height:16px; color:#FF6B7A; font-size:12px; font-family:'Space Mono'; margin:-4px 0 8px; text-align:left;}
+
+  /* chat extras */
+  .msg{cursor:pointer;}
+  .call-actions .ca-btn.on{background:#FF3D8A; color:#0A0A0C;}
+  .room-del{position:absolute; bottom:8px; right:10px; background:none; border:none; font-size:15px; cursor:pointer; opacity:.7;}
+
+  /* feed / pins */
+  .pin-card.saved .pin-save{display:block;}
+  .pin-save{display:none; z-index:2;}
+  .feed-meta span.act{cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
+  .compose-row{display:flex; justify-content:flex-end; margin-bottom:10px;}
+  .reply-item{border-top:1px solid var(--stroke); padding:8px 0; font-size:13px;}
+  .reply-item .who{font-family:'Space Mono'; font-size:10px; color:var(--muted);}
+
+  /* shop + cart */
+  .cart-btn{cursor:pointer; background:var(--surface-2); border:1.5px solid var(--stroke); border-radius:12px; width:42px; height:38px; display:flex; align-items:center; justify-content:center; font-size:16px; position:relative;}
+  .cart-item{display:flex; gap:12px; align-items:center; background:var(--surface); border:1.5px solid var(--stroke); border-radius:16px; padding:10px; margin-bottom:10px;}
+  .cart-item .ci-art{width:62px; flex-shrink:0;}
+  .ci-info{flex:1; min-width:0;}
+  .ci-name{font-weight:700; font-size:13px;}
+  .ci-meta{font-size:11px; color:var(--muted); font-family:'Space Mono';}
+  .qty{display:flex; align-items:center; gap:10px; margin-top:6px; font-family:'Space Mono'; font-size:13px;}
+  .qty button{width:28px; height:28px; border-radius:9px; border:1.5px solid var(--stroke); background:var(--surface-2); color:var(--cream); cursor:pointer; font-size:15px; line-height:1;}
+  .ci-x{background:none; border:none; color:var(--muted); cursor:pointer; font-size:17px; padding:6px;}
+  .sum-row{display:flex; justify-content:space-between; font-size:14px; margin:6px 0;}
+  .sum-total{font-family:'Unbounded'; font-weight:600; font-size:15px;}
+  .pay-opt{display:flex; gap:10px; align-items:center; padding:12px; border:1.5px solid var(--stroke); border-radius:14px; margin-bottom:8px; cursor:pointer; background:var(--surface); font-size:13px;}
+  .pay-opt.on{border-color:var(--lime);}
+  .pay-opt.dis{opacity:.45; cursor:not-allowed;}
+  .pay-opt small{display:block; color:var(--muted); font-size:11px; margin-top:2px;}
+  .form-grid{display:grid; gap:10px; margin:10px 0 4px;}
+  .order-card{border:1.5px solid var(--stroke); border-radius:14px; padding:12px; margin-bottom:10px; background:var(--surface-2);}
+  .order-card .oid{font-family:'Space Mono'; font-size:12px; color:var(--lime);}
+  .order-card .ost{font-size:11px; font-family:'Space Mono'; text-transform:uppercase; color:var(--yellow);}
+  .order-card .ost.cancelled{color:#FF6B7A;}
+
+  /* profile rows */
+  .row-btn{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:14px 2px; background:none; border:none; border-top:1px solid var(--stroke); color:var(--cream); font-family:'Space Grotesk'; font-size:14px; cursor:pointer; text-align:left;}
+  .row-btn.first{border-top:none;}
+  .row-btn .rb-l{display:flex; gap:10px; align-items:center;}
+  .row-btn small{color:var(--muted); font-family:'Space Mono'; font-size:11px;}
+  .row-btn.danger{color:#FF6B7A;}
+  .acct-line{display:flex; justify-content:space-between; font-size:13px; padding:6px 0; font-family:'Space Mono';}
+  .acct-line .ok{color:#6EE7B7;}
+
+  /* reels viewer */
+  #reel-viewer{position:fixed; inset:0; z-index:96; display:none; flex-direction:column; align-items:center; justify-content:center; color:#fff; touch-action:manipulation;}
+  #reel-viewer.show{display:flex; animation:fadeSlide .25s ease;}
+  .rv-bars{position:absolute; top:12px; left:12px; right:12px; display:flex; gap:4px; z-index:3;}
+  .rv-bars span{flex:1; height:3px; background:rgba(255,255,255,.3); border-radius:3px; overflow:hidden;}
+  .rv-bars i{display:block; height:100%; background:#fff; width:0;}
+  .rv-close{position:absolute; top:26px; right:14px; z-index:4; background:rgba(0,0,0,.35); border:none; color:#fff; width:36px; height:36px; border-radius:50%; font-size:16px; cursor:pointer;}
+  .rv-tap{position:absolute; top:70px; bottom:110px; width:40%; z-index:2; cursor:pointer;}
+  .rv-left{left:0;} .rv-right{right:0;}
+  .rv-center{text-align:center; padding:0 28px; z-index:1;}
+  .rv-emoji{font-size:96px;}
+  .rv-caption{font-family:'Unbounded'; font-weight:600; font-size:20px; margin-top:16px; line-height:1.3; text-shadow:0 2px 12px rgba(0,0,0,.4);}
+  .rv-actions{position:absolute; bottom:34px; display:flex; gap:20px; z-index:4;}
+  .rv-actions button{background:rgba(0,0,0,.35); border:none; color:#fff; width:52px; height:52px; border-radius:50%; font-size:22px; cursor:pointer;}
 </style>
 </head>
 <body>
@@ -552,28 +670,78 @@
     </div>
   </div>
 
-  <!-- LOGIN -->
-  <div class="screen" id="screen-login">
-    <div class="blob-wrap" style="position:relative;">
-      <svg class="blob" viewBox="0 0 200 200">
+<!-- AUTH: email + phone + OTP (replaces the old nickname-only login) -->
+  <div class="screen" id="screen-auth">
+    <div class="auth-top">
+      <svg class="blob" viewBox="0 0 200 200" aria-hidden="true">
         <path fill="#FF3D8A" d="M100,24 C146,20 178,56 180,98 C182,142 150,178 100,180 C50,178 20,142 22,98 C24,56 54,28 100,24 Z"/>
-        <circle cx="72" cy="94" r="8" fill="#0A0A0C"/>
-        <circle cx="128" cy="94" r="8" fill="#0A0A0C"/>
+        <circle cx="72" cy="94" r="8" fill="#0A0A0C"/><circle cx="128" cy="94" r="8" fill="#0A0A0C"/>
         <path d="M75,120 Q100,142 125,120" stroke="#0A0A0C" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <circle cx="55" cy="106" r="9" fill="#3DD6FF" opacity="0.55"/>
-        <circle cx="145" cy="106" r="9" fill="#3DD6FF" opacity="0.55"/>
+        <circle cx="55" cy="106" r="9" fill="#3DD6FF" opacity="0.55"/><circle cx="145" cy="106" r="9" fill="#3DD6FF" opacity="0.55"/>
       </svg>
+      <h1 class="brand">notsick<span class="dot">.</span></h1>
     </div>
-    <h1 class="brand">notsick<span class="dot">.</span></h1>
-    <p class="tagline">You're <span class="hi">not sick</span>.<br>You're human.</p>
-    <p class="sub">the internet's messiest, softest corner — vent, spiral, cackle, cry, repeat.</p>
-    <div class="login-card">
-      <label>pick a nickname</label>
-      <input id="login-name" type="text" placeholder="e.g. MysticSoul, quietstorm23" maxlength="20">
-      <button class="btn btn-accent" onclick="handleLogin()">let's gooo 🔓</button>
+
+    <!-- step 1: contact -->
+    <div class="auth-step on" id="auth-contact">
+      <h2 class="auth-title">verify it's really you 🔐</h2>
+      <p class="sub">we'll send 2 quick codes — one to your phone, one to your email. nobody else ever sees them, your chats stay anonymous.</p>
+      <div class="login-card">
+        <div class="field">
+          <label for="auth-email">email id</label>
+          <input id="auth-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254">
+          <div class="field-err" id="err-email"></div>
+        </div>
+        <div class="field">
+          <label for="auth-phone">phone number</label>
+          <div class="phone-row">
+            <select id="auth-cc" aria-label="country code">
+              <option value="+91" selected>🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option>
+              <option value="+971">🇦🇪 +971</option><option value="+61">🇦🇺 +61</option><option value="+65">🇸🇬 +65</option>
+              <option value="+92">🇵🇰 +92</option><option value="+880">🇧🇩 +880</option><option value="+94">🇱🇰 +94</option><option value="+977">🇳🇵 +977</option>
+            </select>
+            <input id="auth-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" maxlength="16">
+          </div>
+          <div class="field-err" id="err-phone"></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="auth-consent"><span>I'm 18 or older and I agree to the <a href="#" onclick="showPolicy();return false;">Terms &amp; Privacy</a></span></label>
+        <div class="field-err" id="err-consent"></div>
+        <button class="btn btn-accent" id="auth-send-btn" onclick="authSendOtp()">send otp 📩</button>
+      </div>
+      <div class="scan-divider"></div>
+      <p class="sub" style="margin-top:2px;">no last name, no LinkedIn energy, no fake smiley 🙂 required.</p>
     </div>
-    <div class="scan-divider"></div>
-    <p class="sub" style="margin-top:2px;">no last name, no LinkedIn energy, no fake smiley 🙂 required.</p>
+
+    <!-- step 2: otp -->
+    <div class="auth-step" id="auth-otp">
+      <div class="top-back-row" style="margin-top:10px;"><div class="back-btn" onclick="authBack()">←</div></div>
+      <h2 class="auth-title" style="margin-top:0;">enter both codes 🔢</h2>
+      <p class="sub">codes are valid for 5 minutes.</p>
+      <div class="otp-group" id="grp-phone">
+        <div class="otp-label">📱 phone code sent to <b id="otp-phone-masked"></b> <span class="otp-ok" id="ok-phone"></span></div>
+        <div class="otp-boxes" id="otp-phone"></div>
+        <div class="field-err" id="err-otp-phone"></div>
+      </div>
+      <div class="otp-group" id="grp-email">
+        <div class="otp-label">📧 email code sent to <b id="otp-email-masked"></b> <span class="otp-ok" id="ok-email"></span></div>
+        <div class="otp-boxes" id="otp-email"></div>
+        <div class="field-err" id="err-otp-email"></div>
+      </div>
+      <button class="btn btn-lime" id="auth-verify-btn" onclick="authVerify()">verify &amp; enter 🔓</button>
+      <div class="auth-center"><button class="linkbtn" id="resend-btn" disabled onclick="authResend()">resend in 30s</button></div>
+    </div>
+
+    <!-- step 3: nickname (new accounts only) -->
+    <div class="auth-step" id="auth-nick-step">
+      <h2 class="auth-title">last step — pick a nickname 🎭</h2>
+      <p class="sub">this is the only name anyone will ever see. 3–20 characters: letters, numbers, _ . -</p>
+      <div class="login-card">
+        <label for="auth-nick">nickname</label>
+        <input id="auth-nick" type="text" placeholder="e.g. MysticSoul, quietstorm23" maxlength="20" autocomplete="off" style="margin:8px 0 0;">
+        <div class="field-err" id="err-nick"></div>
+        <button class="btn btn-accent" id="auth-create-btn" onclick="authCreate()">let's gooo 🔓</button>
+      </div>
+    </div>
   </div>
 
   <!-- ONBOARDING -->
@@ -656,7 +824,7 @@
         <div class="chat-header">
           <div class="back-btn" onclick="showScreen('home')">←</div>
           <h2 id="roomhub-title" style="margin:0; flex:1;">Rooms</h2>
-          <div class="back-btn" style="border-color:var(--lime); color:var(--lime);" onclick="toast('room requests coming soon 👀')">+</div>
+          <div class="back-btn" style="border-color:var(--lime); color:var(--lime);" onclick="openCreateRoom()">+</div>
         </div>
         <div class="tabs">
           <div class="tab" id="tab-rant" onclick="switchRoomTab('rant')">Rant Rooms</div>
@@ -687,7 +855,7 @@
     <div class="chat-header">
       <div class="back-btn" onclick="showScreen('home')">←</div>
       <h2 style="margin:0; flex:1;">notsick. shop</h2>
-      <div class="cart-badge">🛒<span class="cbn" id="cart-count">0</span></div>
+      <div class="cart-badge cart-btn" onclick="showScreen('cart')" role="button" aria-label="open cart">🛒<span class="cbn" id="cart-count">0</span></div>
     </div>
     <p class="sub" style="margin-top:0;">merch that says the quiet part loud. redeem with comfort points or ₹.</p>
     <div class="shop-grid" id="shop-grid"></div>
@@ -739,6 +907,15 @@
     <div id="journal-list"></div>
   </div>
 
+<!-- CART + CHECKOUT -->
+  <div class="screen" id="screen-cart">
+    <div class="chat-header">
+      <div class="back-btn" onclick="showScreen('shop')">←</div>
+      <h2 style="margin:0; flex:1;">Your cart 🛒</h2>
+    </div>
+    <div id="cart-body"></div>
+  </div>
+
   <!-- PROFILE -->
   <div class="screen" id="screen-profile">
     <div class="chat-header">
@@ -757,6 +934,12 @@
       <p>Keep showing up for yourself and others.</p>
     </div>
     <div class="card">
+      <h3>Account</h3>
+      <p style="margin-bottom:8px;">only you can see this — never shown to other people.</p>
+      <div class="acct-line"><span>📧 <span id="acct-email"></span></span><span class="ok">✓ verified</span></div>
+      <div class="acct-line"><span>📱 <span id="acct-phone"></span></span><span class="ok">✓ verified</span></div>
+    </div>
+    <div class="card">
       <h3>Badges</h3>
       <div class="badge-grid" id="badge-grid"></div>
     </div>
@@ -769,6 +952,15 @@
         <div class="mode-opt" data-m="ios" onclick="setAppMode('ios')"><span class="moe">🍎</span>iOS</div>
       </div>
     </div>
+    <div class="card" style="padding:4px 16px;">
+      <button class="row-btn first" onclick="openOrders()"><span class="rb-l">🛍️ My orders</span><small id="rb-orders"></small></button>
+      <button class="row-btn" onclick="openSavedBoards()"><span class="rb-l">🔖 Saved boards</span><small id="rb-saved"></small></button>
+      <button class="row-btn" onclick="openVibePicker()"><span class="rb-l">🫧 Change my vibe</span><small>›</small></button>
+      <button class="row-btn" onclick="openAvatarPicker()"><span class="rb-l">🎨 Change avatar colour</span><small>›</small></button>
+      <button class="row-btn" onclick="openBlocked()"><span class="rb-l">🚫 Blocked users</span><small id="rb-blocked"></small></button>
+      <button class="row-btn" onclick="showPolicy()"><span class="rb-l">📜 Terms &amp; privacy</span><small>›</small></button>
+      <button class="row-btn danger" onclick="openDeleteAccount()"><span class="rb-l">🗑️ Delete my account</span><small>›</small></button>
+    </div>
     <button class="btn btn-ghost" onclick="logout()">Log out</button>
   </div>
 
@@ -778,10 +970,10 @@
 <div id="call-overlay">
   <div class="call-avatar" id="call-avatar">💬</div>
   <div class="call-status" id="call-status">Ringing room...</div>
-  <div class="call-sub" id="call-sub">voice call · prototype</div>
+  <div class="call-sub" id="call-sub">voice call · demo</div>
   <div class="call-actions">
-    <button class="ca-btn ca-mute" onclick="toast('muted (prototype)')">🔇</button>
-    <button class="ca-btn ca-end" onclick="endCall()">📵</button>
+    <button class="ca-btn ca-mute" id="call-mute-btn" onclick="toggleMute()" aria-label="mute">🎙️</button>
+    <button class="ca-btn ca-end" onclick="endCall()" aria-label="end call">📵</button>
   </div>
 </div>
 
@@ -793,7 +985,24 @@
   <button class="navbtn" data-s="profile" onclick="showScreen('profile')"><span class="ne">🙂</span>Profile</button>
 </div>
 
+<div id="demo-tray" aria-live="polite"></div>
+
+<!-- REELS VIEWER -->
+<div id="reel-viewer">
+  <div class="rv-bars" id="rv-bars"></div>
+  <button class="rv-close" onclick="closeReel()" aria-label="close">✕</button>
+  <div class="rv-tap rv-left" onclick="reelStep(-1)"></div>
+  <div class="rv-tap rv-right" onclick="reelStep(1)"></div>
+  <div class="rv-center"><div class="rv-emoji" id="rv-emoji"></div><div class="rv-caption" id="rv-caption"></div></div>
+  <div class="rv-actions">
+    <button id="rv-like" onclick="reelLike()" aria-label="like">🤍</button>
+    <button onclick="reelShare()" aria-label="share">🔗</button>
+    <button id="rv-pause" onclick="reelTogglePause()" aria-label="pause">⏸</button>
+  </div>
+</div>
+
 <div id="toast"></div>
+
 
 <!-- ROOM ENTRY SPLASH -->
 <div id="room-enter">
@@ -1574,7 +1783,788 @@ function stopBreathing(){
   if(btn) btn.textContent = 'Start';
 }
 
-document.getElementById('login-name').addEventListener('keydown', e=>{ if(e.key==='Enter') handleLogin(); });
+</script>
+<script>
+/* =====================================================================
+   v2 — email + phone + OTP gate, and every button wired up.
+   Loaded AFTER the original script: functions below intentionally replace
+   the older stubs of the same name.
+   ===================================================================== */
+const NS = { SESSION_KEY:'ns:session', SESSION_DAYS:30 };
+/* OTP delivery. mode:'demo'  -> codes are generated in the browser and shown in an on-screen
+                                 notification (NO real SMS / email is sent).
+                 mode:'live'  -> POSTs to OTP_CFG.api + '/send' and '/verify' (your server / Firebase / Twilio). */
+const OTP_CFG = { mode:'demo', api:'/api/otp', ttlMs:5*60*1000, resendMs:30*1000, maxTries:5, maxSends:5 };
+
+function el(id){ return document.getElementById(id); }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+async function delStore(k, shared=false){ try{ await window.storage.delete(k, shared); }catch(e){} }
+function fmtTime(s){ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+
+async function sha256(str){
+  try{
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){
+    let h=5381; for(let i=0;i<str.length;i++) h=((h<<5)+h)^str.charCodeAt(i);
+    return 'f'+(h>>>0).toString(16);
+  }
+}
+function rand6(){ const a=new Uint32Array(1); crypto.getRandomValues(a); return String(a[0]%1000000).padStart(6,'0'); }
+
+/* ---------------- session ---------------- */
+function readSession(){
+  try{
+    const s = JSON.parse(lsGet(NS.SESSION_KEY)||'null');
+    if(!s || !s.email || !s.phone || !s.verified || !s.at) return null;
+    if(Date.now()-s.at > NS.SESSION_DAYS*864e5) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function writeSession(s){ lsSet(NS.SESSION_KEY, JSON.stringify(s)); }
+function clearSession(){ lsDel(NS.SESSION_KEY); }
+
+/* ---------------- OTP backend (pluggable) ---------------- */
+const otpMem = {};
+const OtpBackend = {
+  async send(channel, dest){
+    if(OTP_CFG.mode==='demo'){
+      const code = rand6();
+      otpMem[channel] = { dest, hash: await sha256(channel+'|'+dest+'|'+code), exp: Date.now()+OTP_CFG.ttlMs, tries:0 };
+      showDemoNotif(channel, code);
+      return {ok:true};
+    }
+    try{
+      const r = await fetch(OTP_CFG.api+'/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel,dest})});
+      const j = await r.json().catch(()=>({}));
+      return r.ok ? {ok:true} : {ok:false, error:j.error||'could not send the code'};
+    }catch(e){ return {ok:false, error:'network error — try again'}; }
+  },
+  async verify(channel, dest, code){
+    if(OTP_CFG.mode==='demo'){
+      const s = otpMem[channel];
+      if(!s || s.dest!==dest) return {ok:false, error:'no code requested — tap resend'};
+      if(Date.now()>s.exp) return {ok:false, error:'code expired — tap resend'};
+      if(s.tries>=OTP_CFG.maxTries) return {ok:false, error:'too many wrong tries — tap resend'};
+      const h = await sha256(channel+'|'+dest+'|'+code);
+      if(h===s.hash){ delete otpMem[channel]; return {ok:true}; }
+      s.tries++;
+      const left = OTP_CFG.maxTries-s.tries;
+      return {ok:false, error: left>0 ? 'wrong code — '+left+(left===1?' try':' tries')+' left' : 'too many wrong tries — tap resend'};
+    }
+    try{
+      const r = await fetch(OTP_CFG.api+'/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel,dest,code})});
+      const j = await r.json().catch(()=>({}));
+      return r.ok ? {ok:true} : {ok:false, error:j.error||'wrong code'};
+    }catch(e){ return {ok:false, error:'network error — try again'}; }
+  }
+};
+function showDemoNotif(channel, code){
+  const tray = el('demo-tray');
+  const old = tray.querySelector('[data-ch="'+channel+'"]'); if(old) old.remove();
+  const d = document.createElement('div'); d.className='demo-notif'; d.dataset.ch=channel;
+  d.innerHTML = '<div class="dn-ic">'+(channel==='phone'?'💬':'✉️')+'</div>'
+    + '<div class="dn-b"><b>'+(channel==='phone'?'SMS':'Email')+' · notsick.</b><div>your code: <span class="dn-code">'+code+'</span></div>'
+    + '<div class="dn-tag">demo mode · nothing was really sent</div></div><button aria-label="dismiss">✕</button>';
+  d.querySelector('button').onclick = ()=>d.remove();
+  tray.appendChild(d);
+}
+function clearDemoNotifs(){ el('demo-tray').innerHTML=''; }
+
+/* ---------------- validation ---------------- */
+function normEmail(v){ return (v||'').trim().toLowerCase(); }
+function validEmail(v){ return v.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+function normPhone(cc, v){
+  let d = (v||'').replace(/[\s\-().]/g,'');
+  if(!/^\d+$/.test(d)) return null;
+  d = d.replace(/^0+/,'');
+  if(cc==='+91'){ if(d.length===12 && d.startsWith('91')) d=d.slice(2); if(!/^[6-9]\d{9}$/.test(d)) return null; }
+  else if(d.length<6 || d.length>14) return null;
+  return cc+d;
+}
+function maskEmail(e){ const [u,dom]=e.split('@'); return u[0]+'•'.repeat(Math.max(2,u.length-1))+'@'+dom; }
+function maskPhone(p,cc){ const n=p.slice(cc.length); return cc+' '+'•'.repeat(Math.max(0,n.length-3))+n.slice(-3); }
+function setErr(id,msg){ const e=el(id); if(e) e.textContent=msg||''; }
+function clearAuthErrors(){ document.querySelectorAll('#screen-auth .field-err').forEach(e=>e.textContent=''); }
+
+/* ---------------- auth flow ---------------- */
+let authCtx=null, resendTimer=null, sendCount=0, verifying=false, okPhone=false, okEmail=false;
+function authShow(id){ document.querySelectorAll('#screen-auth .auth-step').forEach(s=>s.classList.toggle('on', s.id===id)); }
+
+async function authSendOtp(){
+  clearAuthErrors();
+  const email = normEmail(el('auth-email').value);
+  const cc = el('auth-cc').value;
+  const phone = normPhone(cc, el('auth-phone').value);
+  let bad = false;
+  if(!validEmail(email)){ setErr('err-email','enter a valid email like you@example.com'); bad=true; }
+  if(!phone){ setErr('err-phone', cc==='+91' ? 'enter a valid 10-digit mobile number (starts with 6–9)' : 'enter a valid phone number'); bad=true; }
+  if(!el('auth-consent').checked){ setErr('err-consent','please tick this to continue'); bad=true; }
+  if(bad) return;
+  const btn = el('auth-send-btn'); btn.disabled=true; btn.textContent='sending…';
+  authCtx = {email, phone, cc};
+  sendCount = 0;
+  const ok = await sendBoth('err-email');
+  btn.disabled=false; btn.textContent='send otp 📩';
+  if(!ok) return;
+  resetOtpState();
+  el('otp-phone-masked').textContent = maskPhone(phone, cc);
+  el('otp-email-masked').textContent = maskEmail(email);
+  authShow('auth-otp');
+  startResendTimer();
+  el('otp-phone').children[0].focus();
+}
+async function sendBoth(errId){
+  const [a,b] = await Promise.all([OtpBackend.send('phone',authCtx.phone), OtpBackend.send('email',authCtx.email)]);
+  if(!a.ok || !b.ok){ setErr(errId, (!a.ok?a:b).error || 'could not send the code'); return false; }
+  sendCount++; return true;
+}
+function startResendTimer(){
+  clearInterval(resendTimer);
+  let left = Math.max(1,Math.round(OTP_CFG.resendMs/1000));
+  const b = el('resend-btn'); b.disabled=true; b.textContent='resend in '+left+'s';
+  resendTimer = setInterval(()=>{
+    left--;
+    if(left<=0){ clearInterval(resendTimer); b.disabled=false; b.textContent='resend otp'; }
+    else b.textContent='resend in '+left+'s';
+  },1000);
+}
+async function authResend(){
+  if(!authCtx) return;
+  if(sendCount>=OTP_CFG.maxSends){ setErr('err-otp-email','too many resends — please try again in a while'); el('resend-btn').disabled=true; return; }
+  const ok = await sendBoth('err-otp-email');
+  if(!ok) return;
+  resetOtpState(); startResendTimer(); el('otp-phone').children[0].focus();
+  toast('new codes sent 📩');
+}
+function buildOtpBoxes(id){
+  const c = el(id); c.innerHTML=''; c.className='otp-boxes';
+  for(let i=0;i<6;i++){
+    const inp=document.createElement('input');
+    inp.type='text'; inp.inputMode='numeric'; inp.maxLength=1; inp.autocomplete=(i===0?'one-time-code':'off');
+    inp.setAttribute('aria-label','digit '+(i+1)); c.appendChild(inp);
+  }
+  const ins=[...c.children];
+  ins.forEach((inp,i)=>{
+    inp.addEventListener('input',()=>{
+      inp.value = inp.value.replace(/\D/g,'').slice(-1);
+      if(inp.value && i<5) ins[i+1].focus();
+      c.classList.remove('bad');
+    });
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Backspace' && !inp.value && i>0){ ins[i-1].focus(); ins[i-1].value=''; }
+      if(e.key==='Enter') authVerify();
+    });
+    inp.addEventListener('paste',e=>{
+      const t=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);
+      if(!t) return; e.preventDefault();
+      t.split('').forEach((ch,k)=>{ ins[k].value=ch; });
+      ins[Math.min(t.length,5)].focus();
+    });
+  });
+}
+function readOtp(id){ return [...el(id).children].map(i=>i.value).join(''); }
+function resetOtpState(){
+  okPhone=false; okEmail=false;
+  buildOtpBoxes('otp-phone'); buildOtpBoxes('otp-email');
+  ['ok-phone','ok-email','err-otp-phone','err-otp-email'].forEach(i=>setErr(i,''));
+}
+function authBack(){
+  clearInterval(resendTimer); clearDemoNotifs(); resetOtpState(); clearAuthErrors(); authShow('auth-contact');
+}
+function failToContact(errId,msg){
+  clearInterval(resendTimer); clearDemoNotifs(); resetOtpState(); authShow('auth-contact'); setErr(errId,msg);
+}
+async function authVerify(){
+  if(verifying || !authCtx) return; verifying=true;
+  try{
+    setErr('err-otp-phone',''); setErr('err-otp-email','');
+    const chans=[['phone','otp-phone','ok-phone','err-otp-phone',authCtx.phone],['email','otp-email','ok-email','err-otp-email',authCtx.email]];
+    for(const [ch,box,okId,errId,dest] of chans){
+      if((ch==='phone'&&okPhone)||(ch==='email'&&okEmail)) continue;
+      const code=readOtp(box);
+      if(!/^\d{6}$/.test(code)){ setErr(errId,'enter all 6 digits'); el(box).classList.add('bad'); continue; }
+      const r=await OtpBackend.verify(ch,dest,code);
+      if(r.ok){
+        if(ch==='phone') okPhone=true; else okEmail=true;
+        el(box).classList.add('ok'); el(box).classList.remove('bad');
+        [...el(box).children].forEach(i=>i.readOnly=true);
+        setErr(okId,'✓ verified');
+      }else{
+        setErr(errId,r.error); el(box).classList.add('bad');
+      }
+    }
+    if(okPhone && okEmail){ clearInterval(resendTimer); clearDemoNotifs(); await finishAuth(); }
+  }finally{ verifying=false; }
+}
+async function finishAuth(){
+  const {email,phone}=authCtx;
+  const acct = await getStore('account:'+email,false);
+  if(acct){
+    if(acct.phone!==phone){ failToContact('err-email','this email is already linked to a different phone number'); return; }
+    await startSession(email,phone,acct.nick);
+    return enterAfterLogin(acct.nick);
+  }
+  const pidx = await getStore('phone:'+phone,false);
+  if(pidx && pidx.email!==email){ failToContact('err-phone','this phone number is already linked to another email'); return; }
+  authShow('auth-nick-step'); el('auth-nick').focus();
+}
+async function startSession(email,phone,nick){
+  writeSession({email,phone,nick,verified:true,at:Date.now()});
+}
+async function authCreate(){
+  clearAuthErrors();
+  if(!authCtx || !okPhone || !okEmail){ authBack(); return; }   // can't skip verification
+  const nick = el('auth-nick').value.trim();
+  if(!/^[A-Za-z0-9_.-]{3,20}$/.test(nick)){ setErr('err-nick','3–20 characters: letters, numbers, _ . -'); return; }
+  const low = nick.toLowerCase();
+  const me = await sha256(authCtx.email);
+  const owner = await getStore('nick:'+low,true);
+  if(owner && owner.o!==me){ setErr('err-nick','that nickname is taken — try another'); return; }
+  const now = Date.now();
+  await setStore('nick:'+low,{o:me},true);
+  await setStore('account:'+authCtx.email,{email:authCtx.email,phone:authCtx.phone,nick,createdAt:now},false);
+  await setStore('phone:'+authCtx.phone,{email:authCtx.email},false);
+  let p = await getStore('profile:'+low,false);
+  if(!p){
+    p={username:nick,avatarColor:colorFor(nick),vibe:null,tags:[],comfortPoints:0,joinedAt:now,journalCount:0,messagesSent:0,moodsLogged:0,blocked:[],saved:[]};
+    await setStore('profile:'+low,p,false);
+  }
+  await startSession(authCtx.email,authCtx.phone,nick);
+  await enterAfterLogin(nick);
+}
+async function enterAfterLogin(nick){
+  currentUser = nick;
+  const low = nick.toLowerCase();
+  profile = await getStore('profile:'+low,false);
+  if(!profile){
+    profile={username:nick,avatarColor:colorFor(nick),vibe:null,tags:[],comfortPoints:0,joinedAt:Date.now(),journalCount:0,messagesSent:0,moodsLogged:0,blocked:[],saved:[]};
+    await setStore('profile:'+low,profile,false);
+  }
+  profile.blocked = profile.blocked||[]; profile.saved = profile.saved||[];
+  await loadAppMode();
+  if(!profile.vibe){
+    obVibe=null; obTags=[]; goStep1(); buildVibeGrid(); buildTagGrid(); showScreen('onboarding');
+  }else{
+    enterApp();
+  }
+}
+function resetAuthUI(){
+  clearInterval(resendTimer); clearDemoNotifs();
+  ['auth-email','auth-phone','auth-nick'].forEach(i=>el(i).value='');
+  el('auth-consent').checked=false;
+  authCtx=null; resetOtpState(); clearAuthErrors(); authShow('auth-contact');
+}
+function logout(){
+  stopChatTimers(); stopBreathing(); closeReel(); closeModal();
+  clearSession(); currentUser=null; profile=null; cartItems=[];
+  resetAuthUI(); showScreen('auth');
+}
+
+/* ---------------- gate: nothing opens without a verified session ---------------- */
+const PUBLIC_SCREENS=['intro','auth'];
+const NO_NAV=['intro','auth','onboarding'];
+window.showScreen = (function(orig){
+  return function(name){
+    if((!readSession() || !currentUser || !profile) && !PUBLIC_SCREENS.includes(name)) name='auth';
+    if(name!=='chat') stopChatTimers();
+    orig(name);
+    el('navbar').style.display = NO_NAV.includes(name) ? 'none' : 'flex';
+    if(name==='cart') document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('on', b.dataset.s==='shop'));
+    if(name==='cart') renderCart();
+  };
+})(window.showScreen);
+function finishIntro(){ if(readSession() && currentUser && profile) enterApp(); else showScreen('auth'); }
+
+async function bootApp(){
+  const s=readSession(); if(!s) return;
+  const acct=await getStore('account:'+s.email,false);
+  if(!acct || acct.phone!==s.phone){ clearSession(); return; }
+  await enterAfterLogin(acct.nick);
+}
+
+/* ---------------- app mode ---------------- */
+function applyMode(m){
+  appMode=m;
+  document.body.classList.remove('mode-light','mode-ios');
+  if(m==='light') document.body.classList.add('mode-light');
+  if(m==='ios') document.body.classList.add('mode-ios');
+  document.querySelectorAll('.mode-opt').forEach(o=>o.classList.toggle('on', o.dataset.m===m));
+}
+async function setAppMode(m){
+  applyMode(m); lsSet('ns:mode',m);
+  if(currentUser) await setStore('app-mode:'+currentUser, m);
+  toast(m==='ios' ? 'iOS mode 🍎' : m==='light' ? 'light mode ☀️' : 'dark mode 🌑');
+}
+async function loadAppMode(){
+  const m = (currentUser && await getStore('app-mode:'+currentUser)) || lsGet('ns:mode') || 'dark';
+  applyMode(m); lsSet('ns:mode',m);
+}
+
+/* ---------------- app shell ---------------- */
+function enterApp(){
+  const hour=new Date().getHours();
+  const greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+  el('home-greet').textContent=`${greet}, ${profile.username} 👋`;
+  const av=el('home-avatar'); av.style.background=profile.avatarColor; av.textContent=initials(profile.username);
+  buildMoodRow(); updateStreak(); refreshPoints(); loadCart();
+  showScreen('home');
+}
+function stopChatTimers(){
+  if(chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer=null; }
+  if(ghostTimer){ clearTimeout(ghostTimer); ghostTimer=null; }
+  if(liveCountTimer){ clearInterval(liveCountTimer); liveCountTimer=null; }
+  if(typingTimer){ clearTimeout(typingTimer); typingTimer=null; }
+  const t=el('typing-row'); if(t) t.classList.remove('show');
+  currentRoomId=null;
+}
+function leaveChat(){ stopChatTimers(); showScreen('roomhub'); }
+
+/* ---------------- small modal helpers ---------------- */
+let _confirmCb=null;
+function askConfirm(emoji,title,sub,yes,cb){
+  _confirmCb=cb;
+  showModal(`<div class="modal-emoji">${emoji}</div><div class="modal-title">${title}</div><p class="modal-sub">${sub}</p>
+    <button class="btn btn-primary" onclick="runConfirm()">${yes}</button>
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>`);
+}
+function runConfirm(){ const f=_confirmCb; _confirmCb=null; closeModal(); if(f) f(); }
+function showPolicy(){
+  showModal(`<div class="modal-emoji">📜</div><div class="modal-title">Terms &amp; privacy</div>
+  <div class="modal-scroll"><p class="modal-sub" style="text-align:left;">
+  <b>Who can use notsick.</b> 18+ only. Be kind: no harassment, hate, threats, or encouraging self-harm.<br><br>
+  <b>Anonymous by design.</b> Other people only ever see your nickname. Your email and phone are used only to verify you and are never shown to anyone.<br><br>
+  <b>Not medical care.</b> notsick. is peer support, not therapy or emergency help. If you might hurt yourself or someone else, contact local emergency services now (India: 112). Free 24×7 mental-health helpline in India: Tele-MANAS 14416.<br><br>
+  <b>Your data.</b> You can delete your account any time from Profile → Delete my account.<br><br>
+  <i>Draft text — have a lawyer review before public launch.</i></p></div>
+  <button class="btn btn-lime" onclick="closeModal()">Got it</button>`);
+}
+
+/* ---------------- rooms ---------------- */
+let roomFilter=null;
+const LOVE_IDS=['heartbreak','loneliness','comforting-strangers','overthinking'];
+async function loadCustomRooms(){
+  const list=(await getStore('rooms:custom',true))||[];
+  list.forEach(r=>{
+    const exists=RANT_ROOMS.some(x=>x.id===r.id)||BAKCHODI_ROOMS.some(x=>x.id===r.id);
+    if(!exists) (r.type==='bakchodi'?BAKCHODI_ROOMS:RANT_ROOMS).push({id:r.id,name:r.name,e:r.e,d:r.d,owner:r.owner});
+    ROOM_THEME[r.id]=r.type==='bakchodi'?'t-bakchodi':'t-violetsoft';
+    ROOM_EMOJI[r.id]=r.e; ROOM_ACCENT[r.id]=colorFor(r.id); ROOM_VIBE[r.id]='community room';
+  });
+}
+function findRoom(id){ return RANT_ROOMS.concat(BAKCHODI_ROOMS).find(r=>r.id===id); }
+function openRoomHub(tab){ roomFilter=null; currentRoomTab=tab; switchRoomTab(tab); showScreen('roomhub'); }
+function switchRoomTab(tab){
+  roomFilter=null; currentRoomTab=tab;
+  el('tab-rant').classList.toggle('on', tab==='rant');
+  el('tab-bakchodi').classList.toggle('on', tab==='bakchodi');
+  el('roomhub-title').textContent = tab==='rant' ? 'Rant Rooms' : 'Bakchodi Sessions';
+  el('screen-roomhub').classList.toggle('t-bakchodi', tab==='bakchodi');
+  buildServerRail(); renderRoomList();
+}
+function openLoveRooms(){
+  roomFilter='love'; currentRoomTab='rant';
+  showScreen('roomhub');
+  el('tab-rant').classList.remove('on'); el('tab-bakchodi').classList.remove('on');
+  el('roomhub-title').textContent='Love & Heartbreak';
+  el('screen-roomhub').classList.remove('t-bakchodi');
+  buildServerRail(); renderRoomList();
+}
+function buildServerRail(){
+  const rail=el('server-rail');
+  rail.innerHTML=SERVERS.map(s=>{
+    if(s.sep) return '<div class="server-sep"></div>';
+    const on = s.id==='love' ? roomFilter==='love' : ((s.id==='rant'||s.id==='bakchodi') && s.id===currentRoomTab && !roomFilter);
+    return '<div class="server-icon'+(on?' on':'')+'" style="--sc:'+s.c+'" title="'+s.label+'" role="button" tabindex="0" aria-label="'+s.label+'" data-srv="'+s.id+'">'+s.e+'</div>';
+  }).join('');
+  rail.onclick=e=>{ const t=e.target.closest('[data-srv]'); if(t) railClick(t.dataset.srv); };
+}
+function railClick(id){
+  if(id==='rant') openRoomHub('rant'); else if(id==='bakchodi') openRoomHub('bakchodi');
+  else if(id==='love') openLoveRooms(); else if(id==='discover') showScreen('discover'); else if(id==='shop') showScreen('shop');
+}
+async function renderRoomList(){
+  await loadCustomRooms();
+  let rooms = roomFilter==='love' ? RANT_ROOMS.concat(BAKCHODI_ROOMS).filter(r=>LOVE_IDS.includes(r.id)) : (currentRoomTab==='rant'?RANT_ROOMS:BAKCHODI_ROOMS);
+  const q=(el('room-search').value||'').trim().toLowerCase();
+  if(q) rooms=rooms.filter(r=>r.name.toLowerCase().includes(q)||r.d.toLowerCase().includes(q));
+  const list=el('room-list');
+  if(!rooms.length){ list.innerHTML='<div class="empty-note">No rooms match that search 🔍</div>'; return; }
+  list.innerHTML=rooms.map((r,i)=>`<div class="room-card" data-id="${r.id}" style="--accent:${ROOM_ACCENT[r.id]||'#FF3D8A'}">
+      ${i===0?'<span class="room-hot">🔥 hot</span>':''}
+      <div class="room-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="room-emoji">${escapeHtml(r.e)}</div>
+      <div style="flex:1; min-width:0;">
+        <p class="room-name">${escapeHtml(r.name)}</p>
+        <p class="room-desc">${escapeHtml(r.d)}</p>
+        <span class="room-tag">${ROOM_VIBE[r.id]||'vibing'}</span>
+        <p class="room-count"><span class="live-dot" style="background:var(--accent); box-shadow:none;"></span><span id="count-${r.id}">loading...</span></p>
+      </div>
+      ${r.owner && r.owner===currentUser ? `<button class="room-del" data-del="${r.id}" aria-label="delete room">🗑️</button>`:''}
+    </div>`).join('');
+  list.onclick=e=>{
+    const d=e.target.closest('[data-del]'); if(d){ e.stopPropagation(); askDeleteRoom(d.dataset.del); return; }
+    const c=e.target.closest('.room-card'); if(c){ const r=findRoom(c.dataset.id); if(r) openRoom(r.id,r.name); }
+  };
+  for(const r of rooms){
+    const msgs=(await getStore('chat:'+r.id,true))||[];
+    const c=el('count-'+r.id);
+    if(c) c.textContent=(roomSeedNumber(r.id)+Math.floor(Math.random()*3))+' vibing · '+msgs.length+' messages';
+  }
+}
+function openCreateRoom(){
+  showModal(`<div class="modal-emoji">➕</div><div class="modal-title">Create a room</div>
+    <p class="modal-sub">anyone can join. keep it kind.</p>
+    <input id="cr-name" placeholder="Room name (3–30 characters)" maxlength="30">
+    <input id="cr-emoji" placeholder="Emoji, e.g. 🌸" maxlength="4" value="💬">
+    <input id="cr-desc" placeholder="One-line description" maxlength="80">
+    <select id="cr-type"><option value="rant">Rant Rooms</option><option value="bakchodi">Bakchodi Sessions</option></select>
+    <div class="err-line" id="cr-err"></div>
+    <button class="btn btn-lime" onclick="createRoom()">Create room</button>
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>`);
+}
+async function createRoom(){
+  const name=el('cr-name').value.trim(), desc=el('cr-desc').value.trim()||'A new room. Say hi.', type=el('cr-type').value;
+  const emoji=Array.from(el('cr-emoji').value.trim())[0]||'💬';
+  if(name.length<3){ el('cr-err').textContent='room name needs at least 3 characters'; return; }
+  await loadCustomRooms();
+  if(RANT_ROOMS.concat(BAKCHODI_ROOMS).some(r=>r.name.toLowerCase()===name.toLowerCase())){ el('cr-err').textContent='a room with this name already exists'; return; }
+  const id='c-'+Date.now().toString(36);
+  const list=(await getStore('rooms:custom',true))||[];
+  list.push({id,name,e:emoji,d:desc,type,owner:currentUser,time:Date.now()});
+  await setStore('rooms:custom',list,true);
+  closeModal(); toast('room created 🎉');
+  currentRoomTab=type; switchRoomTab(type);
+}
+function askDeleteRoom(id){
+  const r=findRoom(id); if(!r) return;
+  askConfirm('🗑️','Delete this room?',escapeHtml(r.name)+' and its chat will be removed for everyone.','Delete room',async()=>{
+    const list=((await getStore('rooms:custom',true))||[]).filter(x=>x.id!==id);
+    await setStore('rooms:custom',list,true); await delStore('chat:'+id,true);
+    [RANT_ROOMS,BAKCHODI_ROOMS].forEach(a=>{ const i=a.findIndex(x=>x.id===id); if(i>-1) a.splice(i,1); });
+    toast('room deleted'); renderRoomList();
+  });
+}
+
+/* ---------------- chat ---------------- */
+let msgCtx=null;
+async function renderChat(force){
+  if(!currentRoomId) return;
+  const all=(await getStore('chat:'+currentRoomId,true))||[];
+  const blocked=profile.blocked||[];
+  const msgs=all.filter(m=>m.user===currentUser||!blocked.includes(m.user));
+  el('chat-count').textContent=msgs.length+' messages in this room';
+  if(!force && all.length===lastRenderedCount) return;
+  lastRenderedCount=all.length;
+  const scroll=el('chat-scroll');
+  if(!msgs.length){ scroll.innerHTML='<div class="empty-note">No one\'s said anything yet. Be the first to break the silence 🌙</div>'; return; }
+  scroll.innerHTML=msgs.map(m=>{
+    const mine=m.user===currentUser;
+    const time=new Date(m.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    return `<div class="msg ${mine?'mine':'other'}" data-t="${m.time}" data-u="${escapeHtml(m.user)}"><div class="who">${mine?'You':escapeHtml(m.user)} · ${time}</div>${escapeHtml(m.text)}</div>`;
+  }).join('');
+  scroll.onclick=e=>{ const m=e.target.closest('.msg'); if(m) openMsgActions(m.dataset.t, m.dataset.u); };
+  scroll.scrollTop=scroll.scrollHeight;
+}
+async function openMsgActions(t,u){
+  const all=(await getStore('chat:'+currentRoomId,true))||[];
+  const m=all.find(x=>String(x.time)===String(t)&&x.user===u); if(!m) return;
+  msgCtx=m; const mine=u===currentUser;
+  showModal(`<div class="modal-title" style="font-size:15px;">${mine?'Your message':'From '+escapeHtml(u)}</div>
+    <p class="modal-sub" style="text-align:left; background:var(--surface-2); padding:10px 12px; border-radius:12px;">${escapeHtml(m.text)}</p>
+    <button class="btn btn-lime" onclick="msgCopy()">📋 Copy</button>
+    ${mine?'<button class="btn btn-primary" onclick="msgDelete()">🗑️ Delete my message</button>':'<button class="btn btn-accent" onclick="msgReport()">🚩 Report</button><button class="btn btn-primary" onclick="msgBlock()">🚫 Block '+escapeHtml(u)+'</button>'}
+    <button class="btn btn-ghost" onclick="closeModal()">Close</button>`);
+}
+async function msgCopy(){ closeModal(); try{ await navigator.clipboard.writeText(msgCtx.text); toast('copied 📋'); }catch(e){ toast('could not copy on this device'); } }
+async function msgReport(){
+  const list=(await getStore('reports',true))||[];
+  list.push({room:currentRoomId,user:msgCtx.user,text:msgCtx.text,by:currentUser,time:Date.now()});
+  await setStore('reports',list,true); closeModal(); toast('reported — thank you 💜');
+}
+async function msgBlock(){
+  profile.blocked=profile.blocked||[]; if(!profile.blocked.includes(msgCtx.user)) profile.blocked.push(msgCtx.user);
+  await saveProfile(); closeModal(); lastRenderedCount=-1; await renderChat(true); toast(msgCtx.user+' blocked');
+}
+async function msgDelete(){
+  const all=((await getStore('chat:'+currentRoomId,true))||[]).filter(x=>!(String(x.time)===String(msgCtx.time)&&x.user===msgCtx.user));
+  await setStore('chat:'+currentRoomId,all,true); closeModal(); lastRenderedCount=-1; await renderChat(true); toast('message deleted');
+}
+
+/* ---------------- calls (demo UI, no audio yet) ---------------- */
+let callMuted=false, callTimer=null, callSecs=0;
+function syncMute(){ const b=el('call-mute-btn'); b.textContent=callMuted?'🔇':'🎙️'; b.classList.toggle('on',callMuted); b.setAttribute('aria-pressed',callMuted?'true':'false'); }
+function toggleMute(){ callMuted=!callMuted; syncMute(); toast(callMuted?'muted 🔇':'unmuted 🎙️'); }
+function startCall(kind){
+  const overlay=el('call-overlay');
+  el('call-avatar').textContent=kind==='video'?'🎥':'📞';
+  el('call-status').textContent='Ringing '+(el('chat-title').textContent||'this room')+'...';
+  el('call-sub').textContent=(kind==='video'?'video call':'voice call')+' · demo (audio/video comes with the live version)';
+  callMuted=false; syncMute(); overlay.classList.add('show');
+  clearTimeout(overlay._t); clearInterval(callTimer); callSecs=0;
+  overlay._t=setTimeout(()=>{
+    el('call-status').textContent='Connected · 00:00';
+    callTimer=setInterval(()=>{ callSecs++; el('call-status').textContent='Connected · '+fmtTime(callSecs); },1000);
+  },1400);
+}
+function endCall(){
+  const overlay=el('call-overlay'); clearTimeout(overlay._t); clearInterval(callTimer); callTimer=null;
+  overlay.classList.remove('show'); toast('call ended'+(callSecs?' · '+fmtTime(callSecs):''));
+}
+
+/* ---------------- journal ---------------- */
+async function renderJournal(){
+  const entries=(await getStore('journal:'+currentUser.toLowerCase(),false))||[];
+  const list=el('journal-list');
+  if(!entries.length){ list.innerHTML='<p class="sub" style="text-align:center; margin-top:20px;">Your journal is empty. Whenever you\'re ready.</p>'; return; }
+  list.innerHTML=entries.map(e=>{
+    const d=new Date(e.time);
+    return `<div class="journal-entry"><div style="display:flex; justify-content:space-between; gap:8px;"><h4>${escapeHtml(e.title)}</h4><button class="ci-x" data-jid="${e.id}" aria-label="delete entry">🗑️</button></div>
+      <div class="jdate">${d.toLocaleDateString()} · ${d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</div><p>${escapeHtml(e.text)}</p></div>`;
+  }).join('');
+  list.onclick=e=>{
+    const b=e.target.closest('[data-jid]'); if(!b) return;
+    askConfirm('🗑️','Delete this entry?','This can\'t be undone.','Delete',async()=>{
+      const k='journal:'+currentUser.toLowerCase();
+      const rest=((await getStore(k,false))||[]).filter(x=>String(x.id)!==b.dataset.jid);
+      await setStore(k,rest,false); toast('entry deleted'); renderJournal();
+    });
+  };
+}
+
+/* ---------------- discover ---------------- */
+let feedVotes={}, userPosts=[], replies={}, rvIdx=0, rvTimer=null, rvPaused=false, rvProg=0, rvLiked={};
+async function shareText(text){
+  try{ if(navigator.share){ await navigator.share({text}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(text); toast('copied to clipboard 📋'); }catch(e){ toast('could not copy on this device'); }
+}
+function feedItems(){
+  const posts=userPosts.map(p=>({key:p.id,t:p.t,b:p.b,u:p.u||1,room:p.room,mine:p.author===currentUser}));
+  const seed=REDDIT_FEED.map((f,i)=>({key:'s'+i,t:f.t,b:f.b,u:f.u,room:f.room,mine:false}));
+  return posts.concat(seed);
+}
+async function renderDiscover(){
+  document.querySelectorAll('.discover-tabs .tab').forEach(t=>t.classList.toggle('on', t.id==='dtab-'+discoverTab));
+  feedVotes=(await getStore('votes:'+currentUser.toLowerCase(),false))||{};
+  userPosts=(await getStore('feed:posts',true))||[];
+  replies=(await getStore('feed:replies',true))||{};
+  const body=el('discover-body'); const saved=profile.saved||[];
+  if(discoverTab==='boards'){
+    body.innerHTML=`<div class="pin-grid">${PIN_BOARDS.map((p,i)=>`<div class="pin-card ${saved.includes(p.title)?'saved':''}" data-pin="${i}"><span class="pin-save">🔖 saved</span><div class="pin-cover" style="background:${p.bg};">${p.e}</div><div class="pin-body"><h4>${p.title}</h4><div class="pin-meta">📌 ${p.meta}</div></div></div>`).join('')}</div>`;
+    body.onclick=async e=>{
+      const c=e.target.closest('[data-pin]'); if(!c) return;
+      const t=PIN_BOARDS[+c.dataset.pin].title; profile.saved=profile.saved||[];
+      const i=profile.saved.indexOf(t); if(i>-1){ profile.saved.splice(i,1); toast('removed from saved'); } else { profile.saved.push(t); toast('saved to your boards 📌'); }
+      await saveProfile(); renderDiscover();
+    };
+  }else if(discoverTab==='feed'){
+    body.innerHTML='<div class="compose-row"><button class="btn btn-lime btn-sm" data-act="newpost">＋ new post</button></div>'+feedItems().map(f=>{
+      const v=feedVotes[f.key]; const n=f.u+(v==='up'?1:v==='down'?-1:0); const rc=(replies[f.key]||[]).length;
+      return `<div class="feed-post"><div class="vote-col"><div class="vote-btn up ${v==='up'?'on':''}" data-act="up" data-key="${f.key}" role="button" aria-label="upvote">▲</div><div class="vote-count">${n}</div><div class="vote-btn down ${v==='down'?'on':''}" data-act="down" data-key="${f.key}" role="button" aria-label="downvote">▼</div></div>
+        <div class="feed-body"><h4>${escapeHtml(f.t)}</h4><p>${escapeHtml(f.b)}</p><div class="feed-meta"><span>${escapeHtml(f.room)}</span><span class="act" data-act="reply" data-key="${f.key}">💬 reply${rc?' ('+rc+')':''}</span><span class="act" data-act="share" data-key="${f.key}">🔗 share</span>${f.mine?`<span class="act" data-act="del" data-key="${f.key}">🗑️ delete</span>`:''}</div></div></div>`;
+    }).join('');
+    body.onclick=async e=>{
+      const a=e.target.closest('[data-act]'); if(!a) return; const act=a.dataset.act, key=a.dataset.key;
+      if(act==='up'||act==='down'){ if(feedVotes[key]===act) delete feedVotes[key]; else feedVotes[key]=act; await setStore('votes:'+currentUser.toLowerCase(),feedVotes,false); renderDiscover(); }
+      else if(act==='reply') openReplies(key);
+      else if(act==='share'){ const f=feedItems().find(x=>x.key===key); shareText(f.t+' — '+f.b+' (notsick.)'); }
+      else if(act==='newpost') openNewPost();
+      else if(act==='del') askConfirm('🗑️','Delete your post?','It will disappear for everyone.','Delete',async()=>{ userPosts=userPosts.filter(p=>p.id!==key); await setStore('feed:posts',userPosts,true); toast('post deleted'); renderDiscover(); });
+    };
+  }else{
+    body.innerHTML=`<div class="reel-strip">${REEL_CARDS.map((r,i)=>`<div class="reel-card" style="background:${r.bg};" data-reel="${i}" role="button"><span class="reel-play">▶️</span><div class="reel-tag">${r.e} ${r.tag}</div></div>`).join('')}</div><p class="sub" style="text-align:center; margin-top:14px;">tap a reel to watch · swipe for more</p>`;
+    body.onclick=e=>{ const c=e.target.closest('[data-reel]'); if(c) openReel(+c.dataset.reel); };
+  }
+}
+function openNewPost(){
+  showModal(`<div class="modal-emoji">✍️</div><div class="modal-title">New post</div>
+    <input id="np-title" placeholder="Title (3–120 characters)" maxlength="120">
+    <textarea id="np-body" placeholder="What's on your mind? (optional)" maxlength="500"></textarea>
+    <select id="np-room"><option>r/overthinkingadda</option><option>r/heartbreakclub</option><option>r/burnout</option><option>r/toxicworkplace</option><option>r/lonelynights</option></select>
+    <div class="err-line" id="np-err"></div>
+    <button class="btn btn-lime" onclick="savePost()">Post anonymously</button><button class="btn btn-ghost" onclick="closeModal()">Cancel</button>`);
+}
+async function savePost(){
+  const t=el('np-title').value.trim(), b=el('np-body').value.trim(), room=el('np-room').value;
+  if(t.length<3){ el('np-err').textContent='title needs at least 3 characters'; return; }
+  const list=(await getStore('feed:posts',true))||[];
+  list.unshift({id:'p'+Date.now().toString(36),t,b,room,u:1,author:currentUser,time:Date.now()});
+  await setStore('feed:posts',list,true);
+  profile.comfortPoints+=5; await saveProfile(); refreshPoints(5);
+  closeModal(); toast('posted 🔥 +5 pts'); renderDiscover();
+}
+function openReplies(key){
+  const f=feedItems().find(x=>x.key===key); if(!f) return; msgCtx={replyKey:key};
+  const rs=replies[key]||[];
+  showModal(`<div class="modal-title" style="font-size:15px;">${escapeHtml(f.t)}</div>
+    <div class="modal-scroll">${rs.length?rs.map(r=>`<div class="reply-item"><div class="who">${escapeHtml(r.u)} · ${new Date(r.time).toLocaleString()}</div>${escapeHtml(r.t)}</div>`).join(''):'<p class="modal-sub">no replies yet — be the first 💜</p>'}</div>
+    <input id="rp-text" placeholder="Write a kind reply…" maxlength="300">
+    <div class="err-line" id="rp-err"></div>
+    <button class="btn btn-lime" onclick="sendReply()">Reply</button><button class="btn btn-ghost" onclick="closeModal()">Close</button>`);
+}
+async function sendReply(){
+  const t=el('rp-text').value.trim(); if(!t){ el('rp-err').textContent='write something first'; return; }
+  const key=msgCtx.replyKey; const all=(await getStore('feed:replies',true))||{};
+  (all[key]=all[key]||[]).push({u:currentUser,t,time:Date.now()});
+  await setStore('feed:replies',all,true);
+  profile.comfortPoints+=2; await saveProfile(); refreshPoints(2);
+  closeModal(); toast('reply sent +2 pts'); renderDiscover();
+}
+function openReel(i){ rvIdx=i; rvPaused=false; el('reel-viewer').classList.add('show'); drawReel(); clearInterval(rvTimer); rvTimer=setInterval(reelTick,50); }
+function reelTick(){
+  if(rvPaused) return; rvProg+=50;
+  const bar=el('rv-bars').children[rvIdx]; if(bar) bar.firstChild.style.width=Math.min(100,rvProg/40)+'%';
+  if(rvProg>=4000) reelStep(1);
+}
+function drawReel(){
+  const r=REEL_CARDS[rvIdx]; const v=el('reel-viewer');
+  v.style.background=r.bg; el('rv-emoji').textContent=r.e; el('rv-caption').textContent=r.tag;
+  el('rv-bars').innerHTML=REEL_CARDS.map((_,k)=>'<span><i style="width:'+(k<rvIdx?100:0)+'%"></i></span>').join('');
+  el('rv-like').textContent=rvLiked[rvIdx]?'❤️':'🤍'; el('rv-pause').textContent=rvPaused?'▶️':'⏸'; rvProg=0;
+}
+function reelStep(d){ const n=rvIdx+d; if(n<0){ drawReel(); return; } if(n>=REEL_CARDS.length){ closeReel(); return; } rvIdx=n; drawReel(); }
+function closeReel(){ clearInterval(rvTimer); rvTimer=null; const v=el('reel-viewer'); if(v) v.classList.remove('show'); }
+function reelLike(){ rvLiked[rvIdx]=!rvLiked[rvIdx]; el('rv-like').textContent=rvLiked[rvIdx]?'❤️':'🤍'; }
+function reelShare(){ shareText(REEL_CARDS[rvIdx].tag+' — notsick.'); }
+function reelTogglePause(){ rvPaused=!rvPaused; el('rv-pause').textContent=rvPaused?'▶️':'⏸'; }
+
+/* ---------------- shop, cart, checkout, orders ---------------- */
+let cartItems=[], coPay='cod';
+function itemById(id){ return SHOP_ITEMS.find(x=>x.id===id); }
+async function loadCart(){ cartItems=(await getStore('cart:'+currentUser.toLowerCase(),false))||[]; updateCartBadge(); }
+async function saveCart(){ await setStore('cart:'+currentUser.toLowerCase(),cartItems,false); updateCartBadge(); }
+function cartQty(){ return cartItems.reduce((a,c)=>a+c.qty,0); }
+function updateCartBadge(){ const b=el('cart-count'); if(b) b.textContent=cartQty(); }
+function cartTotals(){ let sub=0,pts=0; cartItems.forEach(c=>{ const it=itemById(c.id); if(it){ sub+=parseInt(it.price)*c.qty; pts+=parseInt(it.pts)*c.qty; } }); return {sub,pts}; }
+function renderShop(){
+  updateCartBadge();
+  el('shop-grid').innerHTML=SHOP_ITEMS.map(it=>`<div class="shop-card" onclick="addToCart('${it.id}')" role="button">${TEE_SVG.replace('{{COLOR}}',it.color).replace('{{TXT}}',it.txt)}<div style="font-size:12px; font-weight:700; margin-top:6px;">${it.name}</div><div class="price">₹${it.price} · or ${it.pts}</div><div class="price" style="color:var(--cream);">＋ add to cart</div></div>`).join('');
+}
+async function addToCart(id){
+  const it=itemById(id); if(!it) return;
+  const c=cartItems.find(x=>x.id===id);
+  if(c){ if(c.qty>=10){ toast('max 10 of one item'); return; } c.qty++; } else cartItems.push({id,qty:1});
+  await saveCart(); toast('added to cart 🛒');
+}
+function renderCart(){
+  const b=el('cart-body');
+  if(!cartItems.length){ b.innerHTML='<div class="empty-note">your cart is empty 🫥<br><br><button class="btn btn-lime btn-sm" onclick="showScreen(\'shop\')">browse the shop</button></div>'; return; }
+  const {sub,pts}=cartTotals();
+  b.innerHTML=cartItems.map(c=>{ const it=itemById(c.id);
+    return `<div class="cart-item"><div class="ci-art">${TEE_SVG.replace('{{COLOR}}',it.color).replace('{{TXT}}',it.txt)}</div><div class="ci-info"><div class="ci-name">${it.name}</div><div class="ci-meta">₹${it.price} · ${it.pts}</div>
+      <div class="qty"><button data-q="-1" data-id="${c.id}" aria-label="less">−</button><span>${c.qty}</span><button data-q="1" data-id="${c.id}" aria-label="more">＋</button></div></div><button class="ci-x" data-rm="${c.id}" aria-label="remove">✕</button></div>`;
+  }).join('')+`<div class="card"><div class="sum-row"><span>Subtotal</span><span>₹${sub}</span></div><div class="sum-row"><span>Shipping</span><span>free</span></div><div class="sum-row sum-total"><span>Total</span><span>₹${sub}</span></div><p style="margin-top:6px;">or redeem for ${pts} comfort points</p></div>
+    <button class="btn btn-lime" onclick="openCheckout()">Checkout</button><button class="btn btn-ghost" style="margin-top:8px;" onclick="showScreen('shop')">Keep shopping</button>`;
+  b.onclick=async e=>{
+    const q=e.target.closest('[data-q]'), r=e.target.closest('[data-rm]');
+    if(q){ const c=cartItems.find(x=>x.id===q.dataset.id); c.qty+=+q.dataset.q; if(c.qty<1) cartItems=cartItems.filter(x=>x!==c); if(c.qty>10) c.qty=10; await saveCart(); renderCart(); }
+    if(r){ cartItems=cartItems.filter(x=>x.id!==r.dataset.rm); await saveCart(); renderCart(); }
+  };
+}
+function openCheckout(){
+  if(!cartItems.length) return;
+  const {sub,pts}=cartTotals(); const canPts=profile.comfortPoints>=pts; coPay='cod';
+  const s=readSession(); const ph=(s&&s.phone||'').replace(/^\+91/,'');
+  showModal(`<div class="modal-emoji">📦</div><div class="modal-title">Checkout</div><p class="modal-note">prototype checkout — no real payment is taken yet.</p>
+    <div class="form-grid"><input id="co-name" placeholder="Full name" maxlength="60" autocomplete="name"><input id="co-phone" placeholder="Phone (10 digits)" value="${escapeHtml(ph)}" inputmode="numeric" maxlength="14">
+    <input id="co-addr" placeholder="Address (house, street, area)" maxlength="140"><input id="co-city" placeholder="City" maxlength="40"><input id="co-pin" placeholder="PIN code (6 digits)" inputmode="numeric" maxlength="6"></div>
+    <div id="co-pay"><div class="pay-opt on" data-p="cod">💵<div>Cash on delivery — ₹${sub}</div></div>
+    <div class="pay-opt ${canPts?'':'dis'}" data-p="points">💜<div>Redeem ${pts} comfort points<small>${canPts?'you have '+profile.comfortPoints:'you have '+profile.comfortPoints+' — not enough yet'}</small></div></div>
+    <div class="pay-opt dis" data-p="online">💳<div>UPI / card<small>coming with the live version</small></div></div></div>
+    <div class="err-line" id="co-err"></div><button class="btn btn-lime" onclick="placeOrder()">Place order</button><button class="btn btn-ghost" onclick="closeModal()">Cancel</button>`);
+  el('co-pay').onclick=e=>{ const o=e.target.closest('.pay-opt'); if(!o||o.classList.contains('dis')) return; coPay=o.dataset.p; document.querySelectorAll('#co-pay .pay-opt').forEach(x=>x.classList.toggle('on',x===o)); };
+}
+async function placeOrder(){
+  const name=el('co-name').value.trim(), phone=el('co-phone').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''), addr=el('co-addr').value.trim(), city=el('co-city').value.trim(), pin=el('co-pin').value.trim();
+  const err=m=>{ el('co-err').textContent=m; };
+  if(name.length<2) return err('enter your full name');
+  if(!/^[6-9]\d{9}$/.test(phone)) return err('enter a valid 10-digit mobile number');
+  if(addr.length<8) return err('enter your full address');
+  if(city.length<2) return err('enter your city');
+  if(!/^\d{6}$/.test(pin)) return err('PIN code must be 6 digits');
+  const {sub,pts}=cartTotals();
+  if(coPay==='points' && profile.comfortPoints<pts) return err('not enough comfort points');
+  const order={id:'NS'+Date.now().toString(36).toUpperCase().slice(-7),time:Date.now(),status:'placed',pay:coPay,sub,pts,
+    items:cartItems.map(c=>{const it=itemById(c.id); return {id:c.id,name:it.name,qty:c.qty,price:parseInt(it.price)};}),ship:{name,phone,addr,city,pin}};
+  const k='orders:'+currentUser.toLowerCase(); const list=(await getStore(k,false))||[]; list.unshift(order); await setStore(k,list,false);
+  if(coPay==='points'){ profile.comfortPoints-=pts; await saveProfile(); refreshPoints(); }
+  cartItems=[]; await saveCart(); closeModal(); launchConfetti();
+  showModal(`<div class="modal-emoji">🎉</div><div class="modal-title">Order placed!</div><p class="modal-sub">order <b>${order.id}</b> · ${coPay==='points'?pts+' points redeemed':'pay ₹'+sub+' on delivery'}</p><button class="btn btn-lime" onclick="closeModal(); showScreen('shop')">Nice 💜</button><button class="btn btn-ghost" style="margin-top:8px;" onclick="openOrders()">View my orders</button>`);
+}
+async function openOrders(){
+  const list=(await getStore('orders:'+currentUser.toLowerCase(),false))||[];
+  showModal(`<div class="modal-emoji">🛍️</div><div class="modal-title">My orders</div><div class="modal-scroll">${list.length?list.map(o=>`<div class="order-card"><div class="oid">${o.id}</div><div class="ost ${o.status}">${o.status}</div><div style="font-size:12px; margin:4px 0;">${o.items.map(i=>i.qty+'× '+escapeHtml(i.name)).join(', ')}</div><div class="ci-meta">${o.pay==='points'?o.pts+' pts':'₹'+o.sub+' · COD'} · ${new Date(o.time).toLocaleDateString()}</div>${o.status==='placed'?`<button class="btn btn-ghost btn-sm" style="margin-top:8px;" data-cancel="${o.id}">Cancel order</button>`:''}</div>`).join(''):'<p class="modal-sub">no orders yet</p>'}</div><button class="btn btn-lime" onclick="closeModal()">Close</button>`);
+  el('modal-card').onclick=async e=>{
+    const c=e.target.closest('[data-cancel]'); if(!c) return;
+    const k='orders:'+currentUser.toLowerCase(); const all=(await getStore(k,false))||[]; const o=all.find(x=>x.id===c.dataset.cancel); if(!o||o.status!=='placed') return;
+    o.status='cancelled'; await setStore(k,all,false);
+    if(o.pay==='points'){ profile.comfortPoints+=o.pts; await saveProfile(); refreshPoints(); }
+    toast('order cancelled'+(o.pay==='points'?' · points refunded':'')); openOrders(); renderProfile();
+  };
+}
+
+/* ---------------- profile ---------------- */
+async function renderProfile(){
+  const av=el('profile-avatar'); av.style.background=profile.avatarColor; av.textContent=initials(profile.username);
+  el('profile-name').textContent=profile.username;
+  el('profile-joined').textContent='Member since '+new Date(profile.joinedAt).toLocaleDateString();
+  el('profile-points').textContent=profile.comfortPoints;
+  const s=readSession()||{}; el('acct-email').textContent=s.email||''; el('acct-phone').textContent=s.phone||'';
+  document.querySelectorAll('.mode-opt').forEach(o=>o.classList.toggle('on',o.dataset.m===appMode));
+  const badges=[];
+  if((profile.journalCount||0)>=1) badges.push({e:'📓',l:'Journal Starter'});
+  if((profile.messagesSent||0)>=5) badges.push({e:'💬',l:'Rant Supporter'});
+  if((profile.moodsLogged||0)>=3) badges.push({e:'🌙',l:'Mood Tracker'});
+  if((profile.comfortPoints||0)>=100) badges.push({e:'💜',l:'Kind Soul'});
+  if((profile.messagesSent||0)>=1) badges.push({e:'🫂',l:'Safe Listener'});
+  el('badge-grid').innerHTML=badges.length?badges.map(b=>`<div class="badge"><span class="be">${b.e}</span>${b.l}</div>`).join(''):'<p class="sub" style="grid-column:1/-1; margin:4px 0 0;">Keep showing up to unlock badges.</p>';
+  el('rb-saved').textContent=(profile.saved||[]).length; el('rb-blocked').textContent=(profile.blocked||[]).length;
+  getStore('orders:'+currentUser.toLowerCase(),false).then(l=>{ el('rb-orders').textContent=(l||[]).length; });
+  const seen=profile.seenBadges||[]; const fresh=badges.filter(b=>!seen.includes(b.l));
+  if(fresh.length){ profile.seenBadges=badges.map(b=>b.l); saveProfile(); celebrateBadge(fresh[0].e,fresh[0].l); }
+}
+function refreshAvatars(){
+  ['home-avatar','profile-avatar'].forEach(id=>{ const a=el(id); if(a) a.style.background=profile.avatarColor; });
+}
+function openAvatarPicker(){
+  showModal(`<div class="modal-emoji">🎨</div><div class="modal-title">Avatar colour</div><div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:16px 0;" id="av-grid">${AVATAR_COLORS.map(c=>`<div data-c="${c}" role="button" aria-label="colour ${c}" style="width:46px; height:46px; border-radius:50%; background:${c}; cursor:pointer; border:3px solid ${c===profile.avatarColor?'#fff':'transparent'};"></div>`).join('')}</div><button class="btn btn-ghost" onclick="closeModal()">Close</button>`);
+  el('av-grid').onclick=async e=>{ const c=e.target.closest('[data-c]'); if(!c) return; profile.avatarColor=c.dataset.c; await saveProfile(); refreshAvatars(); closeModal(); toast('avatar updated 🎨'); };
+}
+function openVibePicker(){
+  showModal(`<div class="modal-emoji">🫧</div><div class="modal-title">Change my vibe</div><div class="vibe-grid" id="vp-grid" style="margin:14px 0;">${VIBES.map(v=>`<div class="vibe-card ${profile.vibe===v.k?'on':''}" style="--mc:${v.c}" data-k="${v.k}"><span class="e">${v.e}</span>${v.l}</div>`).join('')}</div><button class="btn btn-ghost" onclick="closeModal()">Close</button>`);
+  el('vp-grid').onclick=async e=>{ const c=e.target.closest('.vibe-card'); if(!c) return; profile.vibe=c.dataset.k; await saveProfile(); closeModal(); toast('vibe updated 🫧'); };
+}
+function openBlocked(){
+  const b=profile.blocked||[];
+  showModal(`<div class="modal-emoji">🚫</div><div class="modal-title">Blocked users</div><div class="modal-scroll">${b.length?b.map(u=>`<div class="reply-item" style="display:flex; justify-content:space-between; align-items:center;"><span>${escapeHtml(u)}</span><button class="btn btn-ghost btn-sm" data-un="${escapeHtml(u)}">Unblock</button></div>`).join(''):'<p class="modal-sub">nobody blocked 💜</p>'}</div><button class="btn btn-lime" onclick="closeModal()">Close</button>`);
+  el('modal-card').onclick=async e=>{ const u=e.target.closest('[data-un]'); if(!u) return; profile.blocked=profile.blocked.filter(x=>x!==u.dataset.un); await saveProfile(); toast('unblocked'); openBlocked(); renderProfile(); };
+}
+function openSavedBoards(){
+  const s=profile.saved||[];
+  showModal(`<div class="modal-emoji">🔖</div><div class="modal-title">Saved boards</div><div class="modal-scroll">${s.length?s.map(t=>`<div class="reply-item" style="display:flex; justify-content:space-between; align-items:center;"><span>${escapeHtml(t)}</span><button class="btn btn-ghost btn-sm" data-un="${escapeHtml(t)}">Remove</button></div>`).join(''):'<p class="modal-sub">nothing saved yet — tap a board in Discover</p>'}</div><button class="btn btn-lime" onclick="closeModal()">Close</button>`);
+  el('modal-card').onclick=async e=>{ const u=e.target.closest('[data-un]'); if(!u) return; profile.saved=profile.saved.filter(x=>x!==u.dataset.un); await saveProfile(); toast('removed'); openSavedBoards(); renderProfile(); };
+}
+function openDeleteAccount(){
+  askConfirm('⚠️','Delete your account?','Your profile, journal, orders and verification are removed for good. Your old chat messages stay, anonymously.','Yes, delete everything',deleteAccount);
+}
+async function deleteAccount(){
+  const nick=currentUser, low=nick.toLowerCase(), s=readSession();
+  for(const k of ['profile:'+low,'journal:'+low,'moods:'+low,'cart:'+low,'orders:'+low,'votes:'+low,'app-mode:'+nick]) await delStore(k,false);
+  if(s){ await delStore('account:'+s.email,false); await delStore('phone:'+s.phone,false); }
+  await delStore('nick:'+low,true);
+  logout(); toast('account deleted');
+}
+
+/* ---------------- boot ---------------- */
+applyMode(lsGet('ns:mode')||'dark');
+resetOtpState();
+['auth-email','auth-phone'].forEach(id=>el(id).addEventListener('keydown',e=>{ if(e.key==='Enter') authSendOtp(); }));
+el('auth-nick').addEventListener('keydown',e=>{ if(e.key==='Enter') authCreate(); });
+const _manifest=document.createElement('link'); _manifest.rel='manifest'; _manifest.href='manifest.json'; document.head.appendChild(_manifest);
+bootApp();
+
 </script>
 </body>
 </html>
