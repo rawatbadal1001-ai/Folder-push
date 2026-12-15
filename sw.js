@@ -1,4 +1,4 @@
-const CACHE_NAME = 'notsick-cache-v1';
+const CACHE_NAME = 'notsick-cache-v2';
 const CORE_ASSETS = [
   '/index.html',
   '/manifest.json',
